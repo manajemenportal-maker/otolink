@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>OtoLink - Portal Layanan Terpadu</title>
+    <title>OtoLink - Sewa Mobil Mudah & Cepat</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -32,46 +32,18 @@
         .chat-bubble-left { background-color: #f3f4f6; color: #1f2937; border-radius: 1rem 1rem 1rem 0; padding: 0.5rem 0.75rem; max-width: 80%; width: fit-content; }
         .chat-bubble-right { background-color: #dbeafe; color: #1e3a8a; border-radius: 1rem 1rem 0 1rem; padding: 0.5rem 0.75rem; max-width: 80%; width: fit-content; margin-left: auto; }
         
-        .portal-banking { background:linear-gradient(145deg,#d9431f 0%,#f07820 42%,#fff0df 42%,#fff8f1 100%); }
-        .portal-choice { background:rgba(255,255,255,.98); border:1px solid #f7d7bd; box-shadow:0 8px 24px rgba(160,65,20,.10); transition:.18s ease; }
-        .portal-choice:active { transform:scale(.985); }
         /* Security Print Hide */
         @media print { body { display: none; } }
     </style>
 </head>
 <body class="text-gray-800 antialiased selection:bg-orange-200 selection:text-shopee relative">
 
-
-    <section id="portalHome" class="portal-banking min-h-screen fixed inset-0 z-[60] overflow-y-auto">
-      <div class="max-w-md mx-auto min-h-screen px-5 pt-7 pb-10 flex flex-col">
-        <div class="flex items-center justify-between text-white mb-8">
-          <button onclick="handlePortalLogoClick(event)" class="flex items-center gap-2 text-left" aria-label="OtoLink"><span class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center"><i class="ph-fill ph-car-profile text-2xl"></i></span><span><b class="text-xl tracking-tight">OtoLink</b><small class="block text-orange-100 text-[10px] tracking-widest">DIGITAL SERVICES</small></span></button>
-          <span class="text-[10px] bg-white/15 rounded-full px-3 py-1.5">LAYANAN TERPADU</span>
-        </div>
-        <div class="text-white mb-7">
-          <p class="text-xs font-bold tracking-[.22em] text-orange-100 mb-2">SELAMAT DATANG</p>
-          <h1 class="text-3xl font-extrabold leading-tight">Semua layanan<br>OtoLink dalam satu pintu.</h1>
-          <p class="text-sm text-orange-50 mt-3 leading-relaxed">Silakan pilih layanan yang ingin Anda akses.</p>
-        </div>
-        <div class="bg-white rounded-[28px] p-4 shadow-2xl shadow-orange-950/20">
-          <div class="flex items-center justify-between px-1 mb-3"><div><p class="text-sm font-extrabold text-slate-800">Pilih Layanan</p><p class="text-[11px] text-slate-500">Pilih salah satu untuk melanjutkan</p></div><i class="ph-fill ph-squares-four text-2xl text-orange-600"></i></div>
-          <div class="grid grid-cols-2 gap-3">
-            <button onclick="openPortalService('rental')" class="portal-choice rounded-2xl p-4 text-left"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center text-2xl mb-3"><i class="ph-fill ph-car"></i></span><b class="block text-sm text-slate-800">OtoLink Rental</b><span class="text-[10px] text-slate-500 block mt-1">Sewa dan kelola kendaraan</span><i class="ph-bold ph-arrow-up-right text-orange-600 mt-3 block"></i></button>
-            <button onclick="openPortalService('merchandise & Ads')" class="portal-choice rounded-2xl p-4 text-left"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center text-2xl mb-3"><i class="ph-fill ph-car"></i></span><b class="block text-sm text-slate-800">OtoLink Merchandise & Ads</b><span class="text-[10px] text-slate-500 block mt-1">Pernak Pernik & Sponsore</span><i class="ph-bold ph-arrow-up-right text-orange-600 mt-3 block"></i></button>
-            <button onclick="openPortalService('complaint')" class="portal-choice rounded-2xl p-4 text-left"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center text-2xl mb-3"><i class="ph-fill ph-headset"></i></span><b class="block text-sm text-slate-800">Otolink Keluhan</b><span class="text-[10px] text-slate-500 block mt-1">Bantuan dan pengaduan</span><i class="ph-bold ph-arrow-up-right text-orange-600 mt-3 block"></i></button>
-            <button onclick="openPortalService('market')" class="portal-choice rounded-2xl p-4 text-left"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center text-2xl mb-3"><i class="ph-fill ph-handshake"></i></span><b class="block text-sm text-slate-800">OtoLink Kemitraan</b><span class="text-[10px] text-slate-500 block mt-1">Bergabung dan kembangkan usaha bersama</span><i class="ph-bold ph-arrow-up-right text-orange-600 mt-3 block"></i></button>
-          </div>
-          <p class="text-[10px] text-center text-slate-400 mt-4">Akses layanan resmi OtoLink</p>
-        </div>
-        <div class="mt-auto pt-8 text-center text-[10px] text-orange-100">© 2026 OtoLink • PT Kalimaya Surya Alam</div>
-      </div>
-    </section>
-
-    <header id="rentalHeader" class="hidden bg-shopee text-white sticky top-0 z-40 shadow-md">
+    <header class="bg-shopee text-white sticky top-0 z-40 shadow-md">
         <div class="container mx-auto px-4 max-w-5xl">
             <div class="flex justify-between items-center py-2 text-[10px] md:text-xs opacity-90 border-b border-white/20">
-                <button type="button" onclick="openRentalBenefits()" class="font-semibold hover:text-blue-100 hover:underline transition cursor-pointer" title="Lihat manfaat OtoLink untuk mitra dan penyewa">Mulai Sewakan Mobil <i class="ph ph-arrow-up-right inline-block ml-1"></i></button>
-                <div class="flex gap-4">
+                <button type="button" onclick="openRentalBenefits()" class="font-semibold hover:text-orange-100 hover:underline transition cursor-pointer" title="Lihat manfaat OtoLink untuk mitra dan penyewa">Mulai Sewakan Mobil <i class="ph ph-arrow-up-right inline-block ml-1"></i></button>
+                <div class="flex gap-4 items-center">
+                    <a href="https://manajemenportal-maker.github.io/otolinkcare/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-100 hover:underline transition flex items-center gap-1 font-semibold" title="Buka pusat bantuan OtoLink"><i class="ph ph-question-circle text-sm"></i><span>Bantuan</span></a>
                     <button onclick="openNotificationSettings()" class="hover:text-white transition flex items-center gap-1" title="Pengaturan bunyi notifikasi"><i class="ph ph-bell-ringing"></i> <span id="notificationHeaderLabel">Notifikasi: ON</span></button>
                     <div id="authMenuTop" class="font-medium cursor-pointer hover:underline" onclick="openLoginModal()">Masuk | Daftar</div>
                 </div>
@@ -82,7 +54,7 @@
                 </a>
                 <div class="flex-grow max-w-2xl relative hidden md:block">
                     <input type="text" id="searchInput" oninput="syncAndSearchCars(this)" onkeyup="if(event.key === 'Enter') syncAndSearchCars(this)" placeholder="Cari mobil impianmu... (Cth: Avanza, Brio)" class="w-full py-2.5 pl-4 pr-10 rounded-sm text-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300 shadow-inner">
-                    <button onclick="filterCars('')" class="absolute right-0 top-0 bottom-0 bg-orange-500 hover:bg-blue-600 px-4 rounded-r-sm transition"><i class="ph text-lg ph-magnifying-glass"></i></button>
+                    <button onclick="filterCars('')" class="absolute right-0 top-0 bottom-0 bg-orange-500 hover:bg-orange-600 px-4 rounded-r-sm transition"><i class="ph text-lg ph-magnifying-glass"></i></button>
                 </div>
                 <div id="walletBox" class="hidden flex-shrink-0 bg-white/10 px-3 py-1.5 rounded flex items-center gap-2 cursor-pointer hover:bg-white/20 transition" onclick="openUserDashboard()">
                     <i class="ph-fill ph-wallet text-xl text-yellow-300"></i>
@@ -99,7 +71,7 @@
         </div>
     </header>
 
-    <div id="appContent" class="hidden">
+    <div id="appContent">
         <section class="bg-white border-b relative group">
             <div class="container mx-auto px-0 md:px-4 max-w-5xl aspect-[16/7] md:aspect-[16/6] max-h-[360px] overflow-hidden relative bg-gray-100" id="carouselContainer">
                 <div id="carouselWrapper" class="flex w-full h-full carousel-transition">
@@ -166,7 +138,7 @@
                     <h4 class="font-bold text-gray-800 mb-4">Kontak Kami</h4>
                     <ul class="text-sm text-gray-500 space-y-3">
                         <li class="flex items-center gap-2"><i class="ph-fill ph-envelope-simple text-gray-400 text-lg"></i> <a href="mailto:adminotolink@gmail.com" class="hover:text-shopee hover:underline">adminotolink@gmail.com</a></li>
-                        <li class="flex items-center gap-2"><i class="ph-fill ph-globe text-gray-400 text-lg"></i> <a href="https://otolink.web.id" target="_blank" class="hover:text-shopee hover:underline">www.otolink.web.id</a></li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-globe text-gray-400 text-lg"></i> <a href="https://otolink.id" target="_blank" class="hover:text-shopee hover:underline">www.otolink.id</a></li>
                         <li class="flex items-center gap-2"><i class="ph-fill ph-whatsapp-logo text-green-500 text-lg"></i> <a href="https://wa.me/6287811559627" target="_blank" class="hover:text-green-600 hover:underline">087811559627</a></li>
                     </ul>
                 </div>
@@ -180,7 +152,7 @@
                 </div>
             </div>
             <div class="text-center text-xs text-gray-400 mt-10 pt-4 border-t max-w-5xl mx-auto">
-                &copy; 2026 PT Kalimaya Surya Alam. All rights reserved.
+                &copy; 2026 PT OtoLink Nusantara. All rights reserved.
             </div>
         </footer>
     </div>
@@ -294,12 +266,10 @@
             setTimeout(() => t.classList.add('-translate-y-20', 'opacity-0'), 3000);
         };
         window.closeAllModals = () => { document.getElementById('modalContainer').innerHTML = ''; };
-        window.portalAdminReturn = false;
         window.closeDashboard = () => {
             window.closeAllModals();
             const dash = document.getElementById('dashboardSection');
             if(dash) dash.classList.add('hidden');
-            if(window.portalAdminReturn) { window.portalAdminReturn=false; document.getElementById('dashboardContent')?.classList.add('hidden'); document.getElementById('appContent')?.classList.add('hidden'); document.getElementById('rentalHeader')?.classList.add('hidden'); document.getElementById('portalHome')?.classList.remove('hidden'); return; }
             window.goHome();
         };
         // Klik area gelap di luar popup = tutup. Klik isi popup tidak ikut menutup.
@@ -347,9 +317,8 @@
             onSnapshot(collection(db, 'banners'), (snap) => { window.bannersData = snap.docs.map(d => ({id: d.id, ...d.data()})); renderCarousel(); });
             onSnapshot(collection(db, 'settings'), (snap) => { 
                 window.appSettingsData = snap.docs.map(d => ({id: d.id, ...d.data()}));
-                window.renderPortalLinks?.();
                 const cnf = window.appSettingsData.find(s => s.type === 'config');
-                if(cnf) { window.configDocId = cnf.id; window.bannerInterval = cnf.bannerInterval || 5000; window.RENTAL_PLATFORM_FEE_RATE = Number.isFinite(Number(cnf.rentalPlatformFeeRate)) ? Math.min(0.5, Math.max(0, Number(cnf.rentalPlatformFeeRate))) : (window.RENTAL_PLATFORM_FEE_RATE ?? 0.05); window.PARTNER_AD_FEE_AMOUNT = Number.isFinite(Number(cnf.partnerAdFeeAmount)) ? Math.max(0, Number(cnf.partnerAdFeeAmount)) : (window.PARTNER_AD_FEE_AMOUNT ?? 11200); setupCarouselInterval(); if(window.currentUser?.role==='admin' && !document.getElementById('adFeeSettings')?.classList.contains('hidden')) window.renderAdminFeeSettings?.(); if(window.currentUser?.role==='admin' && !document.getElementById('adPortalLinks')?.classList.contains('hidden')) window.renderAdminPortalLinks?.(); }
+                if(cnf) { window.configDocId = cnf.id; window.bannerInterval = cnf.bannerInterval || 5000; setupCarouselInterval(); }
             });
             onSnapshot(collection(db, 'messages'), (snap) => { 
                 const am=snap.docChanges().filter(c=>c.type==='added').map(c=>({id:c.doc.id,...c.doc.data()}));if(window.otoNotifInitialSnapshots.messages)am.forEach(m=>{const u=window.currentUser;if(!u||m.senderEmail===u.email)return;const addressed=u.role==='admin'?(m.receiverEmail==='admin'||m.receiverEmail===u.email||(!m.receiverEmail&&m.senderEmail!=='admin')):m.receiverEmail===u.email;if(addressed)window.notifyOtoTransaction('Chat Masuk','Pesan baru dari '+(m.senderName||m.senderEmail||'pengguna OtoLink'));});window.otoNotifInitialSnapshots.messages=true;window.messagesData = snap.docs.map(d => ({id: d.id, ...d.data()})); 
@@ -594,7 +563,6 @@
         // ===== FEE TRANSAKSI SEWA OTOLINK =====
         // Fee 5% = fee marketing + jasa aplikasi. Dipotong sekali dari nilai sewa.
         window.RENTAL_PLATFORM_FEE_RATE = 0.05;
-        window.PARTNER_AD_FEE_AMOUNT = 11200; // Biaya iklan mitra default, dapat diubah Admin.
 
         window.getRentalFeeBreakdown = function(totalAmount) {
             const gross = Math.max(0, Number(totalAmount) || 0);
@@ -694,7 +662,6 @@
             // Jangan simpan sesi admin ke localStorage.
             window.clearLoginSession();
             window.closeAllModals();
-            document.getElementById('portalHome')?.classList.add('hidden');
             document.getElementById('appContent').classList.add('hidden');
             const dc = document.getElementById('dashboardContent');
             dc.classList.remove('hidden');
@@ -808,103 +775,6 @@
             }, 650);
         };
 
-        // ===== HALAMAN DEPAN PORTAL OTOLINK + TAUTAN LAYANAN =====
-        window.PORTAL_SERVICE_DEFS = [
-          {key:'rental',label:'OtoLink Rental',hint:'Sewa mobil dan dashboard rental',icon:'car'},
-          {key:'market',label:'OtoLink Kemitraan',hint:'Bergabung dan kembangkan usaha bersama',icon:'handshake'},
-          {key:'complaint',label:'Keluhan',hint:'Layanan bantuan dan pengaduan',icon:'headset'},
-          {key:'investor',label:'OtoLink Jual Beli',hint:'Jual beli kendaraan',icon:'car'}
-        ];
-        window.portalLinks = {market:'',complaint:'',investor:''};
-        window.portalClickCount=0; window.portalClickTimer=null;
-        window.handlePortalLogoClick=function(event){if(event)event.preventDefault();window.portalClickCount++;clearTimeout(window.portalClickTimer);if(window.portalClickCount>=3){window.portalClickCount=0;window.portalAdminReturn=true;window.openAdminPasswordModal();return;}window.portalClickTimer=setTimeout(()=>window.portalClickCount=0,650);};
-        window.renderPortalLinks=function(){const cfg=window.appSettingsData.find(x=>x.type==='config');window.portalLinks={market:cfg?.portalLinks?.market||'',complaint:cfg?.portalLinks?.complaint||'',investor:cfg?.portalLinks?.investor||''};};
-        window.openPortalService=function(key){
-          if(key==='rental'){document.getElementById('portalHome')?.classList.add('hidden');document.getElementById('rentalHeader')?.classList.remove('hidden');document.getElementById('appContent')?.classList.remove('hidden');window.renderCars();window.scrollTo({top:0,behavior:'smooth'});return;}
-          window.renderPortalLinks();
-          if(key==='market'){
-            // Mitra yang sudah login langsung menuju dashboard mitra.
-            if(window.currentUser?.role==='mitra'){
-              document.getElementById('portalHome')?.classList.add('hidden');
-              document.getElementById('rentalHeader')?.classList.remove('hidden');
-              document.getElementById('appContent')?.classList.add('hidden');
-              window.openUserDashboard();
-              return;
-            }
-            // Calon mitra dan mitra lama mendapat pintu masuk sesuai kebutuhannya.
-            window.openMitraPortalGate();
-            return;
-          }
-          const url=String(window.portalLinks[key]||'').trim();
-          if(!url){window.showToast('Link layanan ini belum diatur oleh Admin.',false);return;}
-          try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw new Error('URL tidak valid');window.open(u.href,'_blank','noopener');}catch(e){window.showToast('Link layanan belum valid. Hubungi Admin.',false);}
-        };
-        // Calon mitra langsung diarahkan ke formulir pendaftaran mitra yang sudah tersedia di aplikasi.
-        window.openMitraRegistration=function(){
-          // Form pendaftaran yang dipakai adalah form asli pada menu Masuk | Daftar OtoLink.
-          // Portal harus disembunyikan terlebih dahulu karena z-index portal lebih tinggi
-          // daripada modal autentikasi; jika tidak, form terbuka di belakang halaman depan.
-          window.closeAllModals();
-          if(window.currentUser){
-            if(window.currentUser.role==='mitra'){
-              document.getElementById('portalHome')?.classList.add('hidden');
-              document.getElementById('rentalHeader')?.classList.remove('hidden');
-              document.getElementById('appContent')?.classList.add('hidden');
-              return window.openUserDashboard();
-            }
-            window.showToast('Anda sedang masuk dengan akun non-mitra. Silakan keluar terlebih dahulu untuk membuat akun Mitra.',false);
-            return;
-          }
-          document.getElementById('portalHome')?.classList.add('hidden');
-          document.getElementById('rentalHeader')?.classList.remove('hidden');
-          document.getElementById('appContent')?.classList.remove('hidden');
-          document.getElementById('dashboardContent')?.classList.add('hidden');
-          // Panggil langsung mode Daftar agar form tidak sempat kembali ke halaman depan.
-          window.openLoginModal('register');
-          const roleField=document.getElementById('regRole');
-          if(roleField){ roleField.value='mitra'; }
-          const nameField=document.getElementById('regName');
-          if(nameField){ nameField.focus(); }
-        };
-        window.openMitraPortalGate=function(){
-          window.renderPortalLinks();
-          const url=String(window.portalLinks.market||'').trim();
-          const safeUrl=(()=>{try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(e){return '';}})();
-          document.getElementById('modalContainer').innerHTML=`
-            <div class="fixed inset-0 modal-overlay flex items-center justify-center z-[90] p-4">
-              <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-                <div class="bg-gradient-to-r from-orange-600 to-orange-400 text-white p-5 relative">
-                  <button onclick="closeAllModals()" class="absolute right-4 top-4 text-white/90"><i class="ph-bold ph-x text-xl"></i></button>
-                  <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center text-2xl mb-3"><i class="ph-fill ph-handshake"></i></div>
-                  <h2 class="text-xl font-black">OtoLink Kemitraan</h2>
-                  <p class="text-sm text-orange-50 mt-1">Silakan pilih akses sesuai status kemitraan Anda.</p>
-                </div>
-                <div class="p-5 space-y-3">
-                  <button onclick="openMitraRegistration()" class="w-full text-left border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl p-4">
-                    <span class="flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xl"><i class="ph-fill ph-user-plus"></i></span><span class="flex-1"><b class="block text-sm text-slate-800">Saya ingin menjadi Mitra</b><small class="block text-xs text-slate-600 mt-1">Langsung menuju formulir pendaftaran Mitra OtoLink.</small></span><i class="ph-bold ph-arrow-up-right text-orange-600"></i></span>
-                  </button>
-                  <button onclick="closeAllModals();document.getElementById('portalHome')?.classList.add('hidden');document.getElementById('rentalHeader')?.classList.remove('hidden');document.getElementById('appContent')?.classList.add('hidden');window.openLoginModal('login')" class="w-full text-left border border-slate-200 hover:bg-slate-50 rounded-xl p-4">
-                    <span class="flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center text-xl"><i class="ph-fill ph-lock-key"></i></span><span class="flex-1"><b class="block text-sm text-slate-800">Saya sudah menjadi Mitra</b><small class="block text-xs text-slate-600 mt-1">Masuk ke akun untuk membuka Dashboard Mitra.</small></span><i class="ph-bold ph-arrow-right text-slate-500"></i></span>
-                  </button>
-
-                  <button onclick="closeAllModals()" class="w-full text-xs text-slate-500 py-2">Kembali ke halaman utama</button>
-                </div>
-              </div>
-            </div>`;
-        };
-        window.renderAdminPortalLinks=function(){
-          const box=document.getElementById('adPortalLinks');if(!box||!window.hasAdminPermission('portal_links'))return;
-          const cfg=window.appSettingsData.find(x=>x.type==='config');const links=cfg?.portalLinks||{};
-          const fields=[['market','OtoLink Kemitraan (tautan eksternal tidak digunakan untuk pendaftaran)','https://contoh-domain-kemitraan.com'],['complaint','Keluhan','https://contoh-domain-keluhan.com'],['investor','OtoLink Jual Beli','https://contoh-domain-jual-beli.com']];
-          box.innerHTML=`<div class="max-w-3xl"><div class="border-b pb-4 mb-5"><h3 class="text-xl font-black text-slate-800"><i class="ph-fill ph-link text-blue-600 mr-2"></i>Pengaturan Link Portal</h3><p class="text-sm text-slate-500 mt-1">Admin dapat menentukan alamat website tujuan untuk setiap layanan. Perubahan akan tampil pada halaman depan portal.</p></div><div class="bg-blue-50 border border-blue-100 rounded-xl p-4 text-xs text-blue-800 mb-4"><b>OtoLink Rental</b> tetap membuka aplikasi rental yang sedang digunakan. Isi link untuk tiga layanan lainnya di bawah ini.</div><div class="space-y-4">${fields.map(([key,label,placeholder])=>`<label class="block border rounded-xl p-4 bg-white"><span class="font-bold text-sm text-slate-800">${label}</span><span class="block text-xs text-slate-500 mt-1 mb-2">Alamat website lengkap (diawali https://)</span><input id="portalLink_${key}" type="url" value="${window.escapeHtml(links[key]||'')}" placeholder="${placeholder}" class="w-full border rounded-lg px-3 py-3 text-sm focus:ring-2 focus:ring-blue-200 outline-none"></label>`).join('')}</div><div class="flex flex-wrap gap-2 mt-5"><button onclick="saveAdminPortalLinks()" class="bg-blue-700 hover:bg-blue-800 text-white rounded-lg px-5 py-3 font-bold text-sm"><i class="ph-bold ph-floppy-disk mr-1"></i>Simpan Link Portal</button><button onclick="previewPortalHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg px-5 py-3 font-bold text-sm"><i class="ph-bold ph-eye mr-1"></i>Pratinjau Halaman Depan</button></div></div>`;
-        };
-        window.saveAdminPortalLinks=async function(){
-          if(!window.requireAdminPermission('portal_links'))return;
-          const links={};for(const key of ['market','complaint','investor']){const v=String(document.getElementById('portalLink_'+key)?.value||'').trim();if(v){try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))throw 0;links[key]=u.href;}catch(e){return window.showToast('Alamat link '+key+' harus menggunakan http:// atau https://',false);}}else links[key]='';}
-          try{const cfg=window.appSettingsData.find(x=>x.type==='config');const payload={type:'config',portalLinks:links,portalLinksUpdatedAt:Date.now(),portalLinksUpdatedBy:window.currentUser?.email||'admin'};if(cfg?.id){await window.fsUpdateDoc('settings',cfg.id,payload);window.configDocId=cfg.id;}else{const id=await window.fsAddDoc('settings',payload);window.configDocId=id;}window.portalLinks=links;window.showToast('Link portal berhasil disimpan.');window.renderAdminPortalLinks();}catch(e){console.error(e);window.showToast('Gagal menyimpan link portal: '+(e.message||''),false);}
-        };
-        window.previewPortalHome=function(){window.closeDashboard();document.getElementById('portalHome')?.classList.remove('hidden');document.getElementById('rentalHeader')?.classList.add('hidden');document.getElementById('appContent')?.classList.add('hidden');};
-
         window.goHome = function() {
             document.getElementById('appContent').classList.remove('hidden');
             document.getElementById('dashboardContent').classList.add('hidden');
@@ -929,7 +799,7 @@
                 <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
                     <div class="bg-shopee text-white p-5 md:p-6 relative">
                         <button onclick="closeAllModals()" class="absolute right-4 top-4 text-white/90 hover:text-white" aria-label="Tutup"><i class="ph-bold ph-x text-xl"></i></button>
-                        <div class="text-xs font-bold uppercase tracking-wider text-blue-100">OtoLink • Sewa Mobil Mudah</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-orange-100">OtoLink • Sewa Mobil Mudah</div>
                         <h2 class="text-2xl font-black mt-1">Mulai bersama OtoLink</h2>
                         <p class="text-sm text-white/90 mt-2 pr-8">Pilih peran Anda untuk mulai menyewakan mobil atau mencari kendaraan.</p>
                     </div>
@@ -1365,7 +1235,7 @@
 
                         <div id="coSelfDriveDocs" class="hidden mb-5 bg-amber-50 border border-amber-200 rounded-xl p-4">
                             <h4 class="font-black text-amber-900 mb-1"><i class="ph-fill ph-identification-card mr-1"></i>Persyaratan Sewa Lepas Kunci</h4>
-                            <p class="text-xs text-amber-900 mb-3">Minimal sewa 24 jam. Uang jaminan ditentukan oleh mitra untuk unit ini sebesar <b>${formatRp(Number(car.securityDepositAmount ?? 2000000))}</b> dan ditahan selama masa sewa. Pengembalian diproses setelah sewa selesai dan unit diperiksa.</p>
+                            <p class="text-xs text-amber-900 mb-3">Minimal sewa 24 jam dan wajib menahan jaminan Rp2.000.000 dari saldo OtoPay. Jaminan dapat dikembalikan setelah sewa selesai dan unit diperiksa.</p>
                             <div class="grid sm:grid-cols-2 gap-3">
                               <label class="block bg-white border rounded-lg p-3"><span class="block text-sm font-bold">SIM <span class="text-red-600">*Wajib</span></span><span class="block text-[10px] text-gray-500 mb-2">Foto jelas, JPG/PNG/WebP</span><input id="coDocSIM" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs" onchange="previewRentalDocName('coDocSIM','coDocSIMName')"><span id="coDocSIMName" class="block text-[10px] text-gray-500 mt-1">Belum dipilih</span></label>
                               <label class="block bg-white border rounded-lg p-3"><span class="block text-sm font-bold">KTP <span class="text-red-600">*Wajib</span></span><span class="block text-[10px] text-gray-500 mb-2">Foto jelas, JPG/PNG/WebP</span><input id="coDocKTP" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs" onchange="previewRentalDocName('coDocKTP','coDocKTPName')"><span id="coDocKTPName" class="block text-[10px] text-gray-500 mt-1">Belum dipilih</span></label>
@@ -1537,7 +1407,6 @@
 
             let rentalDocuments = null;
             const isSelfDrive = service === 'lepas_kunci';
-            const securityDepositAmount = isSelfDrive ? Math.max(0, Number(car.securityDepositAmount ?? 2000000)) : 0;
             if(isSelfDrive) {
                 const startMs = new Date(`${pickupDate}T${pickupTime||'00:00'}`).getTime();
                 const endMs = new Date(`${endDate}T${endTime||'00:00'}`).getTime();
@@ -1547,8 +1416,8 @@
                 const depositAccount=(document.getElementById('coDepositAccount')?.value||'').trim(); const depositHolder=(document.getElementById('coDepositHolder')?.value||'').trim();
                 if(!depositAccount||!depositHolder) { btn.disabled=false; btn.innerHTML='Bayar Sekarang'; return window.showToast('Isi nomor rekening dan nama pemilik rekening untuk pengembalian jaminan.',false); }
                 const walletForDeposit = window.getOtoPayBalance(window.currentUser.email);
-                const requiredWallet = securityDepositAmount + (method==='otopay' ? total : 0);
-                if(walletForDeposit < requiredWallet) { btn.disabled=false; btn.innerHTML='Bayar Sekarang'; return window.showToast(`Saldo OtoPay tidak cukup. Untuk lepas kunci diperlukan jaminan ${formatRp(securityDepositAmount)}${method==='otopay'?' ditambah biaya sewa':''}.`,false); }
+                const requiredWallet = 2000000 + (method==='otopay' ? total : 0);
+                if(walletForDeposit < requiredWallet) { btn.disabled=false; btn.innerHTML='Bayar Sekarang'; return window.showToast(`Saldo OtoPay tidak cukup. Untuk lepas kunci diperlukan jaminan Rp2.000.000${method==='otopay'?' ditambah biaya sewa':''}.`,false); }
             }
 
             if(method === 'otopay') {
@@ -1584,7 +1453,7 @@
                 customerCompletionConfirmed: false,
                 driverCompletionConfirmed: service === 'lepas_kunci',
                 rentalDocuments: rentalDocuments || null,
-                securityDepositAmount: isSelfDrive ? securityDepositAmount : 0,
+                securityDepositAmount: isSelfDrive ? 2000000 : 0,
                 depositStatus: isSelfDrive ? 'held' : 'not_required',
                 originalDocumentsMustBeShownAtHandover: isSelfDrive,
                 depositBankName: isSelfDrive ? (document.getElementById('coDepositBank')?.value||'') : '',
@@ -1599,9 +1468,8 @@
                 timestamp: Date.now(), isWithdrawn: false 
             };
             const createdOrderId = await window.fsAddDoc('orders', orderData);
-            window.pendingBankTransferOrder = {id: createdOrderId, ...orderData};
             if(isSelfDrive) {
-                await window.fsAddDoc('topups', {name:window.currentUser.name||window.currentUser.email,email:window.currentUser.email,amount:-securityDepositAmount,status:'completed',type:'security_deposit_hold',orderId:createdOrderId,orderCode:orderId,note:`Jaminan sewa lepas kunci ${formatRp(securityDepositAmount)} ditahan sampai sewa selesai dan unit diperiksa.`,timestamp:Date.now()});
+                await window.fsAddDoc('topups', {name:window.currentUser.name||window.currentUser.email,email:window.currentUser.email,amount:-2000000,status:'completed',type:'security_deposit_hold',orderId:createdOrderId,orderCode:orderId,note:'Jaminan sewa lepas kunci ditahan sampai unit selesai dan diperiksa.',timestamp:Date.now()});
             }
 
             let newRentCount = (car.rentCount || 0) + 1;
@@ -1614,33 +1482,13 @@
                         <div class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4"><i class="ph-fill ph-bank text-3xl"></i></div>
                         <h2 class="text-xl font-bold text-gray-800 mb-2">Transfer Pembayaran</h2>
                         <p class="text-sm text-gray-500 mb-4">Transfer tepat hingga 3 digit terakhir ke:</p>
-                        <div class="bg-gray-50 p-4 rounded border mb-4"><p class="text-xs text-gray-500 mb-1">Bank BCA (PT KALIMAJA SURYA ALAM)</p><p class="text-2xl font-black text-shopee tracking-widest mb-2">6044 837 263</p><p class="text-xs font-semibold text-gray-700">Total: ${formatRp(total)}</p><p class="text-[10px] text-gray-500 mt-1">No. pesanan: ${orderId}</p></div>
-                        <label class="block text-left text-xs font-bold text-gray-700 mb-1">Upload Bukti Transfer <span class="text-red-600">*Wajib</span></label><input id="orderTransferProof" type="file" accept="image/jpeg,image/png,image/webp" class="w-full border rounded-lg p-2 text-xs mb-2"><p class="text-[10px] text-gray-500 text-left mb-4">Unggah screenshot/struk transfer yang jelas. Admin akan mencocokkan bukti dengan mutasi rekening.</p>
-                        <button onclick="submitOrderTransferProof('${createdOrderId}')" id="btnSubmitOrderTransferProof" class="w-full bg-shopee hover:bg-shopeeHover text-white py-2.5 rounded font-bold">Kirim Bukti Transfer</button>
+                        <div class="bg-gray-50 p-4 rounded border mb-6"><p class="text-xs text-gray-500 mb-1">Bank BCA (PT KALIMAJA SURYA ALAM)</p><p class="text-2xl font-black text-shopee tracking-widest mb-2">6044 837 263</p><p class="text-xs font-semibold text-gray-700">Total: ${formatRp(total)}</p></div>
+                        <button onclick="closeAllModals(); openUserDashboard();" class="w-full bg-shopee hover:bg-shopeeHover text-white py-2.5 rounded font-bold">Saya Sudah Transfer</button>
                     </div>
                 </div>`;
             } else {
                 window.showToast("Pembayaran Berhasil!");
                 window.openUserDashboard();
-            }
-        };
-
-        window.submitOrderTransferProof = async function(orderDocId) {
-            const o = window.ordersData.find(x => x.id === orderDocId) || (window.pendingBankTransferOrder?.id === orderDocId ? window.pendingBankTransferOrder : null);
-            if(!o) return window.showToast('Pesanan tidak ditemukan.', false);
-            if(o.customerEmail !== window.currentUser?.email) return window.showToast('Pesanan ini bukan milik akun Anda.', false);
-            const file = document.getElementById('orderTransferProof')?.files?.[0] || null;
-            if(!file) return window.showToast('Pilih bukti transfer terlebih dahulu.', false);
-            if(!['image/jpeg','image/png','image/webp'].includes(file.type)) return window.showToast('Bukti harus berupa JPG, PNG, atau WebP.', false);
-            if(file.size > 8*1024*1024) return window.showToast('Ukuran bukti maksimal 8 MB.', false);
-            const btn = document.getElementById('btnSubmitOrderTransferProof'); if(btn){btn.disabled=true;btn.textContent='Mengunggah bukti...';}
-            try {
-                const proof = await compressImage(file, 1000, 0.72);
-                await window.fsUpdateDoc('orders', orderDocId, { paymentProof: proof, paymentProofFileName: file.name, paymentProofUploadedAt: Date.now(), paymentProofStatus: 'submitted', paymentProofMethod: 'bank_transfer_bca' });
-                o.paymentProof = proof; o.paymentProofFileName = file.name; o.paymentProofUploadedAt = Date.now(); o.paymentProofStatus = 'submitted'; window.pendingBankTransferOrder = null;
-                window.closeAllModals(); window.showToast('Bukti transfer terkirim. Menunggu admin mencocokkan mutasi rekening.'); window.openUserDashboard();
-            } catch(err) {
-                console.error(err); if(btn){btn.disabled=false;btn.textContent='Kirim Bukti Transfer';} window.showToast('Bukti gagal dikirim. Coba lagi.', false);
             }
         };
 
@@ -1669,9 +1517,8 @@
                     <div class="p-5">
                         <label class="block text-xs font-bold text-gray-600 mb-1">Nominal Top Up</label>
                         <input id="topupAmount" type="number" min="10000" step="1000" placeholder="Contoh: 500000" class="w-full border rounded-lg p-3 text-sm outline-none focus:border-shopee mb-3">
-                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 text-xs text-blue-900 mb-4"><p class="font-bold mb-1">Transfer ke BCA Perusahaan</p><p>PT KALIMAJA SURYA ALAM</p><p class="text-lg font-black tracking-wider text-shopee mt-1">6044 837 263</p><p class="text-[10px] text-gray-500 mt-2">Upload bukti transfer yang menampilkan nominal, tanggal/jam, dan status transaksi. Admin tetap mencocokkan dengan mutasi rekening.</p></div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Bukti Transfer <span class="text-red-600">*Wajib</span></label><input id="topupTransferProof" type="file" accept="image/jpeg,image/png,image/webp" class="w-full border rounded-lg p-2 text-xs mb-2"><p class="text-[10px] text-gray-500 mb-4">Format JPG/PNG/WebP. Pastikan bukti jelas dan tidak terpotong.</p>
-                        <button onclick="submitTopup()" id="btnSubmitTopup" class="w-full bg-shopee hover:bg-shopeeHover text-white py-2.5 rounded-lg font-bold shadow">Kirim Bukti & Ajukan Top Up</button>
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 text-xs text-blue-900 mb-4"><p class="font-bold mb-1">Transfer ke BCA</p><p>PT KALIMAJA SURYA ALAM</p><p class="text-lg font-black tracking-wider text-shopee mt-1">6044 837 263</p><p class="text-[10px] text-gray-500 mt-2">Setelah transfer, kirim pengajuan. Admin akan memverifikasi dan saldo OtoPay akan masuk.</p></div>
+                        <button onclick="submitTopup()" id="btnSubmitTopup" class="w-full bg-shopee hover:bg-shopeeHover text-white py-2.5 rounded-lg font-bold shadow">Saya Sudah Transfer</button>
                     </div>
                 </div>
             </div>`;
@@ -1682,103 +1529,23 @@
             const amount = parseInt(inp?.value || '0');
             if(!amount || amount < 10000) return window.showToast('Minimal top up Rp 10.000', false);
 
-            const proofFile = document.getElementById('topupTransferProof')?.files?.[0] || null;
-            if(!proofFile) return window.showToast('Upload bukti transfer terlebih dahulu.', false);
-            if(!['image/jpeg','image/png','image/webp'].includes(proofFile.type)) return window.showToast('Bukti harus berupa JPG, PNG, atau WebP.', false);
-            if(proofFile.size > 8*1024*1024) return window.showToast('Ukuran bukti maksimal 8 MB.', false);
-            const submitBtn = document.getElementById('btnSubmitTopup'); if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Mengunggah bukti...';}
             const snapshot = {
                 email: window.currentUser.email,
                 name: window.currentUser.name,
                 amount,
                 status: 'pending',
-                paymentMethod: 'bank_transfer_bca',
-                bankName: 'BCA',
-                bankAccountName: 'PT KALIMAJA SURYA ALAM',
-                bankAccountNumber: '6044837263',
-                proofFileName: proofFile.name,
-                transferProof: await compressImage(proofFile, 1000, 0.72),
-                proofUploadedAt: Date.now(),
                 timestamp: Date.now()
             };
 
-            window.showToast('Mengirim pengajuan top up beserta bukti...');
+            window.closeAllModals();
+            window.showToast('Mengirim pengajuan top up...');
             try {
                 await window.fsAddDoc('topups', snapshot);
-                window.closeAllModals();
                 window.showToast('Pengajuan top up dikirim. Menunggu verifikasi admin.');
             } catch(err) {
                 console.error(err);
                 window.showToast('Gagal mengirim top up. Silakan coba lagi.', false);
                 setTimeout(() => window.openTopupModal(), 500);
-            }
-        };
-
-        // ===== PROFIL PELANGGAN: data pribadi dan rekening pengembalian dana =====
-        window.openCustomerProfile = function() {
-            const u = window.currentUser;
-            if (!u || u.role === 'admin' || u.role === 'mitra') return window.showToast('Menu profil ini khusus pelanggan.', false);
-            const val = v => window.escapeHtml(v || '');
-            const html = `
-            <div class="fixed inset-0 modal-overlay z-[120] flex items-center justify-center p-3" onclick="if(event.target===this)closeAllModals()">
-                <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-                    <div class="bg-shopee text-white p-5 flex items-start justify-between gap-3"><div><p class="text-xs text-white/80">OtoLink • Dashboard Pelanggan</p><h2 class="text-xl font-black mt-1"><i class="ph-fill ph-user-circle mr-1"></i> Update Profil Saya</h2><p class="text-xs text-white/90 mt-1">Perbarui data pribadi dan rekening untuk pengembalian jaminan atau kebutuhan transaksi.</p></div><button onclick="closeAllModals()" class="text-white text-xl" aria-label="Tutup"><i class="ph-bold ph-x"></i></button></div>
-                    <form id="customerProfileForm" onsubmit="saveCustomerProfile(event)" class="p-5 overflow-y-auto">
-                        <h3 class="font-black text-gray-800 mb-3">Data Pribadi</h3>
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <label class="text-xs font-bold text-gray-600">Nama lengkap<input id="cpName" required maxlength="120" value="${val(u.name || u.fullName)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Nama sesuai identitas"></label>
-                            <label class="text-xs font-bold text-gray-600">Email akun<input value="${val(u.email)}" readonly class="mt-1 w-full border rounded-lg p-3 text-sm font-normal bg-gray-100 text-gray-500"></label>
-                            <label class="text-xs font-bold text-gray-600">Nomor WhatsApp<input id="cpPhone" required maxlength="30" value="${val(u.phone || u.whatsapp || u.noHp)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="08xxxxxxxxxx"></label>
-                            <label class="text-xs font-bold text-gray-600">NIK<input id="cpNik" inputmode="numeric" maxlength="25" value="${val(u.nik || u.NIK)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Nomor KTP"></label>
-                            <label class="text-xs font-bold text-gray-600">Tanggal lahir<input id="cpBirthDate" type="date" value="${val(u.birthDate)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800"></label>
-                            <label class="text-xs font-bold text-gray-600">Kontak darurat<input id="cpEmergency" maxlength="100" value="${val(u.emergencyContact || u.emergencyPhone)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Nama dan nomor kontak"></label>
-                            <label class="text-xs font-bold text-gray-600 sm:col-span-2">Alamat lengkap<textarea id="cpAddress" rows="2" maxlength="500" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Alamat sesuai domisili">${val(u.address || u.alamat)}</textarea></label>
-                        </div>
-                        <div class="border-t my-5"></div>
-                        <h3 class="font-black text-gray-800 mb-1">Rekening Bank untuk Pengembalian Dana</h3><p class="text-xs text-gray-500 mb-3">Pastikan nama pemilik rekening sesuai dengan rekening tujuan. Data ini juga dapat digunakan untuk pengembalian jaminan sewa.</p>
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <label class="text-xs font-bold text-gray-600">Nama bank<select id="cpBank" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800"><option value="">Pilih bank</option>${['BCA','Mandiri','BRI','BNI','CIMB Niaga','BTN','BSI','Bank Jago','Lainnya'].map(b=>`<option value="${b}" ${String(u.bankName||'').toLowerCase()===b.toLowerCase()?'selected':''}>${b}</option>`).join('')}</select></label>
-                            <label class="text-xs font-bold text-gray-600">Nomor rekening<input id="cpBankAccount" inputmode="numeric" maxlength="40" value="${val(u.bankAccount || u.accountNumber)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Nomor rekening"></label>
-                            <label class="text-xs font-bold text-gray-600 sm:col-span-2">Nama pemilik rekening<input id="cpBankHolder" maxlength="120" value="${val(u.bankHolder || u.accountHolder || u.name || u.fullName)}" class="mt-1 w-full border rounded-lg p-3 text-sm font-normal text-gray-800" placeholder="Sesuai buku tabungan / rekening"></label>
-                        </div>
-                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 mt-4"><i class="ph-fill ph-lock-key mr-1"></i> Periksa kembali nomor rekening sebelum menyimpan. Perubahan data tersimpan di profil akun dan tidak otomatis membuktikan transfer atau mengubah status transaksi.</div>
-                        <div class="flex gap-2 mt-5"><button type="button" onclick="closeAllModals();openUserDashboard()" class="flex-1 border rounded-lg py-3 text-sm font-bold text-gray-600">Batal</button><button type="submit" id="cpSaveBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white rounded-lg py-3 text-sm font-black"><i class="ph-bold ph-floppy-disk mr-1"></i> Simpan Profil</button></div>
-                    </form>
-                </div>
-            </div>`;
-            document.getElementById('modalContainer').innerHTML = html;
-        };
-
-        window.saveCustomerProfile = async function(event) {
-            if(event) event.preventDefault();
-            const u = window.currentUser;
-            if(!u || !u.id || u.role === 'admin' || u.role === 'mitra') return window.showToast('Akun pelanggan tidak ditemukan.', false);
-            const name = document.getElementById('cpName')?.value.trim() || '';
-            const phone = document.getElementById('cpPhone')?.value.trim() || '';
-            const nik = document.getElementById('cpNik')?.value.trim() || '';
-            const birthDate = document.getElementById('cpBirthDate')?.value || '';
-            const emergencyContact = document.getElementById('cpEmergency')?.value.trim() || '';
-            const address = document.getElementById('cpAddress')?.value.trim() || '';
-            const bankName = document.getElementById('cpBank')?.value || '';
-            const bankAccount = document.getElementById('cpBankAccount')?.value.trim() || '';
-            const bankHolder = document.getElementById('cpBankHolder')?.value.trim() || '';
-            if(!name || !phone) return window.showToast('Nama lengkap dan nomor WhatsApp wajib diisi.', false);
-            if((bankName && !bankAccount) || (!bankName && bankAccount) || (bankAccount && !bankHolder)) return window.showToast('Lengkapi nama bank, nomor rekening, dan nama pemilik rekening.', false);
-            const payload = {name, fullName:name, phone, whatsapp:phone, nik, birthDate, emergencyContact, address, alamat:address, bankName, bankAccount, accountNumber:bankAccount, bankHolder, accountHolder:bankHolder, customerProfileUpdatedAt:Date.now()};
-            const btn = document.getElementById('cpSaveBtn');
-            if(btn) { btn.disabled = true; btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin mr-1"></i> Menyimpan...'; }
-            try {
-                await window.fsUpdateDoc('users', u.id, payload);
-                Object.assign(u, payload);
-                const cached = (window.usersData || []).find(x => x.id === u.id);
-                if(cached) Object.assign(cached, payload);
-                window.closeAllModals();
-                window.showToast('Profil pelanggan berhasil diperbarui.');
-                window.loadUserData();
-            } catch(err) {
-                console.error('Gagal menyimpan profil pelanggan:', err);
-                window.showToast('Profil gagal disimpan. Periksa koneksi dan izin Firebase.', false);
-                if(btn) { btn.disabled = false; btn.innerHTML = '<i class="ph-bold ph-floppy-disk mr-1"></i> Simpan Profil'; }
             }
         };
 
@@ -1822,47 +1589,6 @@
                 </div>`;
             });
 
-            // Menu khusus pelanggan untuk memantau dan mengajukan pengembalian jaminan lepas kunci.
-            const myDepositOrders = myOrders.filter(o => o.service === 'lepas_kunci' && Number(o.securityDepositAmount || 0) > 0);
-            let customerDepositHtml = myDepositOrders.length ? '' : `<div class="text-center py-6 text-gray-400"><i class="ph-fill ph-shield-check text-3xl block mb-2"></i><p class="text-sm">Belum ada jaminan sewa lepas kunci.</p></div>`;
-            myDepositOrders.forEach(o => {
-                const depAmount = Number(o.securityDepositAmount || 2000000);
-                const bank = o.depositBankName || '-';
-                const bankAccount = o.depositBankAccount || '-';
-                const bankHolder = o.depositBankHolder || '-';
-                let depositStatusText = 'Jaminan ditahan sampai sewa selesai dan kondisi kendaraan diperiksa.';
-                let depositStatusClass = 'bg-amber-50 border-amber-200 text-amber-800';
-                if (o.depositStatus === 'return_eligible') {
-                    depositStatusText = 'Sewa telah selesai dan jaminan dapat diajukan untuk dikembalikan.';
-                    depositStatusClass = 'bg-green-50 border-green-200 text-green-800';
-                } else if (o.depositWithdrawalStatus === 'requested' || o.depositWithdrawalStatus === 'processing') {
-                    depositStatusText = 'Pengajuan pengembalian sudah dikirim. Menunggu proses admin.';
-                    depositStatusClass = 'bg-blue-50 border-blue-200 text-blue-800';
-                } else if (o.depositWithdrawalStatus === 'completed' || o.depositStatus === 'refunded') {
-                    depositStatusText = `Jaminan sudah ditransfer. Nominal diterima: ${formatRp(o.depositRefundNet || 0)}.`;
-                    depositStatusClass = 'bg-green-50 border-green-200 text-green-800';
-                } else if (o.depositWithdrawalStatus === 'rejected') {
-                    depositStatusText = 'Pengajuan sebelumnya ditolak. Silakan hubungi admin untuk tindak lanjut.';
-                    depositStatusClass = 'bg-red-50 border-red-200 text-red-800';
-                }
-                const canRequestDeposit = o.status === 'completed' && o.depositStatus === 'return_eligible' && !['requested','processing','completed'].includes(o.depositWithdrawalStatus);
-                const transferFee = String(bank).toLowerCase() === 'bca' ? 0 : 5000;
-                customerDepositHtml += `<div class="border rounded-xl p-4 mb-3 bg-white">
-                    <div class="flex flex-wrap justify-between items-start gap-2">
-                        <div><p class="text-[10px] text-gray-400 font-semibold">${o.orderId || o.id}</p><h4 class="font-bold text-gray-800">${o.carName || 'Mobil'} • Lepas Kunci</h4></div>
-                        <span class="text-sm font-black text-amber-700">${formatRp(depAmount)}</span>
-                    </div>
-                    <div class="mt-3 border rounded-lg p-3 text-xs text-gray-600">
-                        <p><b>Rekening pengembalian:</b> ${bank}</p>
-                        <p><b>Nomor rekening:</b> ${bankAccount}</p>
-                        <p><b>Atas nama:</b> ${bankHolder}</p>
-                        <p class="mt-1 text-[10px] text-gray-500">Biaya transfer: ${String(bank).toLowerCase() === 'bca' ? 'Gratis untuk BCA' : 'Rp5.000 untuk bank selain BCA'}.</p>
-                    </div>
-                    <div class="mt-3 border rounded-lg p-3 text-xs ${depositStatusClass}">${depositStatusText}</div>
-                    ${canRequestDeposit ? `<button onclick="requestSecurityDepositWithdrawal('${o.id}')" class="mt-3 w-full bg-green-600 hover:bg-green-700 text-white rounded-lg px-3 py-3 text-sm font-black"><i class="ph-bold ph-bank mr-1"></i> Ajukan Pengembalian Dana Jaminan</button><p class="mt-1 text-center text-[10px] text-gray-500">Perkiraan diterima: ${formatRp(Math.max(0,depAmount-transferFee))}</p>` : ''}
-                </div>`;
-            });
-
             let topupHtml = myTopups.length ? '' : '<p class="text-sm text-gray-400 text-center py-8">Belum ada riwayat top up.</p>';
             myTopups.slice(0,10).forEach(t => {
                 const s = (t.status === 'approved' || t.status === 'completed') ? '<span class="text-green-600 font-bold">Berhasil</span>' : '<span class="text-yellow-600 font-bold">Diproses</span>';
@@ -1878,7 +1604,7 @@
                 </div>
             </div>
             <div class="bg-white rounded-b-2xl shadow-sm border-x border-b p-4 mb-5 grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div class="bg-orange-50 border border-orange-100 rounded-xl p-3"><p class="text-[10px] text-blue-600 font-bold uppercase">Saldo OtoPay</p><p class="text-lg font-black text-gray-800 mt-1">${formatRp(walletBalance)}</p></div>
+                <div class="bg-orange-50 border border-orange-100 rounded-xl p-3"><p class="text-[10px] text-orange-600 font-bold uppercase">Saldo OtoPay</p><p class="text-lg font-black text-gray-800 mt-1">${formatRp(walletBalance)}</p></div>
                 <div class="bg-blue-50 border border-blue-100 rounded-xl p-3"><p class="text-[10px] text-blue-600 font-bold uppercase">Pesanan Aktif</p><p class="text-lg font-black text-gray-800 mt-1">${activeOrders}</p></div>
                 <div class="bg-yellow-50 border border-yellow-100 rounded-xl p-3"><p class="text-[10px] text-yellow-700 font-bold uppercase">Menunggu</p><p class="text-lg font-black text-gray-800 mt-1">${pendingOrders}</p></div>
                 <div class="bg-green-50 border border-green-100 rounded-xl p-3"><p class="text-[10px] text-green-700 font-bold uppercase">Total Transaksi</p><p class="text-lg font-black text-gray-800 mt-1">${formatRp(totalSpent)}</p></div>
@@ -1889,17 +1615,6 @@
                 <button onclick="openTopupModal()" class="bg-white border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-wallet text-2xl text-yellow-500"></i><p class="font-bold text-sm mt-2">Top Up</p><p class="text-[10px] text-gray-400">Isi saldo OtoPay</p></button>
                 <button onclick="renderMitraChatRoom()" class="bg-white border rounded-xl p-4 text-left hover:shadow-md transition relative">${badgeHtml}<i class="ph-fill ph-chats-circle text-2xl text-blue-600"></i><p class="font-bold text-sm mt-2">Chat Admin</p><p class="text-[10px] text-gray-400">Bantuan & konfirmasi</p></button>
                 <button onclick="document.getElementById('userTransactions').scrollIntoView({behavior:'smooth'})" class="bg-white border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-clock-counter-clockwise text-2xl text-green-600"></i><p class="font-bold text-sm mt-2">Riwayat</p><p class="text-[10px] text-gray-400">Transaksi Anda</p></button>
-                <button onclick="document.getElementById('customerDepositReturns').scrollIntoView({behavior:'smooth'})" class="bg-white border border-amber-200 rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-shield-check text-2xl text-amber-600"></i><p class="font-bold text-sm mt-2">Pengembalian Jaminan</p><p class="text-[10px] text-gray-400">Pantau / ajukan dana</p></button>
-                <button onclick="openCustomerProfile()" class="bg-white border border-blue-200 rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-user-circle text-2xl text-blue-600"></i><p class="font-bold text-sm mt-2">Update Profil</p><p class="text-[10px] text-gray-400">Data pribadi & rekening</p></button>
-            </div>
-
-            <div id="customerDepositReturns" class="bg-white border border-amber-100 rounded-2xl p-4 md:p-5 shadow-sm mb-5">
-                <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3 mb-3">
-                    <div><h3 class="font-black text-gray-800"><i class="ph-fill ph-shield-check text-amber-600 mr-1"></i> Pengembalian Dana Jaminan Customer</h3><p class="text-xs text-gray-500 mt-1">Khusus sewa lepas kunci • nominal mengikuti pengaturan masing-masing mitra</p></div>
-                    <span class="text-[10px] font-bold bg-amber-50 text-amber-800 px-3 py-1.5 rounded-full">${myDepositOrders.length} transaksi</span>
-                </div>
-                ${customerDepositHtml}
-                <p class="text-[10px] text-gray-500 mt-2">Dana dikembalikan setelah transaksi selesai, kondisi kendaraan dikonfirmasi, dan admin menyelesaikan transfer. Status selesai hanya ditandai setelah admin mengonfirmasi transfer.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -2395,7 +2110,7 @@
             ['day','week','month','year'].forEach(x=>{const b=document.getElementById('mitraPeriod-'+x);if(b)b.className='px-3 py-2 rounded border text-xs font-bold '+(x===p?'bg-green-700 text-white border-green-700':'bg-white text-gray-700');});
             const b=window.periodBounds(p);document.getElementById('mitraLedgerRange').textContent=b.start.toLocaleDateString('id-ID')+' – '+new Date(b.end.getTime()-1).toLocaleDateString('id-ID');
             const rentals=rows.filter(r=>r.kind==='order'&&r.amount>0),gross=rentals.reduce((a,r)=>a+r.amount,0),fees=rentals.reduce((a,r)=>a+r.fee,0),net=rentals.reduce((a,r)=>a+r.net,0),paidOut=rows.filter(r=>r.kind==='withdrawal'&&r.status&&['completed','approved'].includes(r.status)).reduce((a,r)=>a+Math.abs(r.amount),0);
-            summary.innerHTML=[['Transaksi sewa',rentals.length,'text-blue-700'],['Nilai sewa',formatRp(gross),'text-gray-900'],['Fee aplikasi 5%',formatRp(fees),'text-blue-600'],['Pendapatan bersih',formatRp(net),'text-green-700'],['Pencairan selesai',formatRp(paidOut),'text-purple-700']].map((x,i)=>`<div class="border rounded-lg p-3 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">${x[0]}</p><p class="text-base font-black ${x[2]} mt-1">${x[1]}</p></div>`).join('');
+            summary.innerHTML=[['Transaksi sewa',rentals.length,'text-blue-700'],['Nilai sewa',formatRp(gross),'text-gray-900'],['Fee aplikasi 5%',formatRp(fees),'text-orange-600'],['Pendapatan bersih',formatRp(net),'text-green-700'],['Pencairan selesai',formatRp(paidOut),'text-purple-700']].map((x,i)=>`<div class="border rounded-lg p-3 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">${x[0]}</p><p class="text-base font-black ${x[2]} mt-1">${x[1]}</p></div>`).join('');
             body.innerHTML=rows.length?rows.map(r=>`<tr class="border-t"><td class="p-3 whitespace-nowrap">${window.dateLabel(r.ts)}</td><td class="p-3">${r.title}</td><td class="p-3">${r.status}</td><td class="p-3 text-right whitespace-nowrap">${formatRp(r.amount)}</td><td class="p-3 text-right whitespace-nowrap">${formatRp(r.fee)}</td><td class="p-3 text-right whitespace-nowrap">${formatRp(r.net)}</td></tr>`).join(''):'<tr><td colspan="6" class="p-4 text-center text-gray-400">Belum ada transaksi/aktivitas pada periode ini.</td></tr>';
         };
         window.pdfFromRows=function(title,subtitle,headers,rows,filename){
@@ -2404,16 +2119,16 @@
             let y=78;const widths=headers.map(()=>((doc.internal.pageSize.getWidth()-80)/headers.length));const drawHeader=()=>{doc.setFont('helvetica','bold');doc.setFontSize(8);headers.forEach((h,i)=>doc.text(String(h),40+widths.slice(0,i).reduce((a,b)=>a+b,0),y));y+=14;doc.setFont('helvetica','normal');};drawHeader();
             rows.forEach(row=>{const cells=row.map(v=>String(v??'-').slice(0,48));if(y>doc.internal.pageSize.getHeight()-35){doc.addPage();y=35;drawHeader();}cells.forEach((v,i)=>doc.text(v,40+widths.slice(0,i).reduce((a,b)=>a+b,0),y));y+=13;});doc.save(filename);
         };
-        window.downloadMitraLedgerPDF=function(){const email=window.currentUser?.email,p=window.mitraLedgerPeriod||'month',rows=window.buildMitraLedgerRows(email,p);const b=window.periodBounds(p);const body=rows.map(r=>[window.dateLabel(r.ts),r.title,r.status,formatRp(r.amount),formatRp(r.fee),formatRp(r.net)]);window.pdfFromRows('OtoLink - Pembukuan Mitra',`${window.currentUser?.name||email} | ${email} | ${b.label} (${b.start.toLocaleDateString('id-ID')} - ${new Date(b.end-1).toLocaleDateString('id-ID')})`,['Tanggal','Transaksi / Aktivitas','Status','Nilai','Fee aplikasi','Bersih'],body,`OtoLink-Pembukuan-${p}.pdf`);};
+        window.downloadMitraLedgerPDF=function(){const email=window.currentUser?.email,p=window.mitraLedgerPeriod||'month',rows=window.buildMitraLedgerRows(email,p);const b=window.periodBounds(p);const body=rows.map(r=>[window.dateLabel(r.ts),r.title,r.status,formatRp(r.amount),formatRp(r.fee),formatRp(r.net)]);window.pdfFromRows('OtoLink - Pembukuan Mitra',`${window.currentUser?.name||email} | ${email} | ${b.label} (${b.start.toLocaleDateString('id-ID')} - ${new Date(b.end-1).toLocaleDateString('id-ID')})`,['Tanggal','Transaksi / Aktivitas','Status','Nilai','Fee 5%','Bersih'],body,`OtoLink-Pembukuan-${p}.pdf`);};
         window.renderAdminPartnerLedger=function(){
             const table=document.getElementById('adminPartnerLedgerTable'),totals=document.getElementById('adminLedgerTotals');if(!table||!totals)return;const p=document.getElementById('adminLedgerPeriod')?.value||'month';let all=[],summary=[];
             (window.usersData||[]).filter(u=>u.role==='mitra').forEach(u=>{const email=u.email||'',rows=window.buildMitraLedgerRows(email,p);all.push(...rows.map(r=>({...r,mitra:u.name||email,email})));const rent=rows.filter(r=>r.kind==='order'&&r.amount>0);summary.push({name:u.name||email,email,orders:rent.length,gross:rent.reduce((a,r)=>a+r.amount,0),fee:rent.reduce((a,r)=>a+r.fee,0),net:rent.reduce((a,r)=>a+r.net,0),activities:rows.length});});
-            const gross=summary.reduce((a,r)=>a+r.gross,0),fees=summary.reduce((a,r)=>a+r.fee,0),net=summary.reduce((a,r)=>a+r.net,0);totals.innerHTML=[['Mitra',summary.length],['Nilai sewa',formatRp(gross)],['Fee aplikasi',formatRp(fees)],['Pendapatan bersih mitra',formatRp(net)]].map((x,i)=>`<div class="border rounded-lg p-3 bg-white"><p class="text-[10px] uppercase font-bold text-gray-500">${x[0]}</p><p class="font-black text-sm mt-1 ${i===2?'text-blue-600':i===3?'text-green-700':'text-gray-800'}">${x[1]}</p></div>`).join('');
-            table.innerHTML=`<table class="min-w-full text-xs bg-white border rounded-lg"><thead class="bg-gray-100"><tr><th class="p-3 text-left">Mitra</th><th class="p-3 text-right">Aktivitas</th><th class="p-3 text-right">Transaksi Sewa</th><th class="p-3 text-right">Nilai Sewa</th><th class="p-3 text-right">Fee 5%</th><th class="p-3 text-right">Bersih</th><th class="p-3 text-left">Rincian</th></tr></thead><tbody>${summary.map((r,i)=>`<tr class="border-t"><td class="p-3"><b>${r.name}</b><div class="text-gray-500">${r.email}</div></td><td class="p-3 text-right">${r.activities}</td><td class="p-3 text-right">${r.orders}</td><td class="p-3 text-right">${formatRp(r.gross)}</td><td class="p-3 text-right text-blue-600">${formatRp(r.fee)}</td><td class="p-3 text-right text-green-700">${formatRp(r.net)}</td><td class="p-3"><button onclick="showAdminMitraLedger(${i})" class="text-blue-700 font-bold underline">Lihat transaksi</button></td></tr>`).join('')||'<tr><td colspan="7" class="p-4 text-center text-gray-400">Belum ada data mitra.</td></tr>'}</tbody></table><div id="adminMitraLedgerDetail" class="mt-3"></div>`;
+            const gross=summary.reduce((a,r)=>a+r.gross,0),fees=summary.reduce((a,r)=>a+r.fee,0),net=summary.reduce((a,r)=>a+r.net,0);totals.innerHTML=[['Mitra',summary.length],['Nilai sewa',formatRp(gross)],['Fee aplikasi 5%',formatRp(fees)],['Pendapatan bersih mitra',formatRp(net)]].map((x,i)=>`<div class="border rounded-lg p-3 bg-white"><p class="text-[10px] uppercase font-bold text-gray-500">${x[0]}</p><p class="font-black text-sm mt-1 ${i===2?'text-orange-600':i===3?'text-green-700':'text-gray-800'}">${x[1]}</p></div>`).join('');
+            table.innerHTML=`<table class="min-w-full text-xs bg-white border rounded-lg"><thead class="bg-gray-100"><tr><th class="p-3 text-left">Mitra</th><th class="p-3 text-right">Aktivitas</th><th class="p-3 text-right">Transaksi Sewa</th><th class="p-3 text-right">Nilai Sewa</th><th class="p-3 text-right">Fee 5%</th><th class="p-3 text-right">Bersih</th><th class="p-3 text-left">Rincian</th></tr></thead><tbody>${summary.map((r,i)=>`<tr class="border-t"><td class="p-3"><b>${r.name}</b><div class="text-gray-500">${r.email}</div></td><td class="p-3 text-right">${r.activities}</td><td class="p-3 text-right">${r.orders}</td><td class="p-3 text-right">${formatRp(r.gross)}</td><td class="p-3 text-right text-orange-600">${formatRp(r.fee)}</td><td class="p-3 text-right text-green-700">${formatRp(r.net)}</td><td class="p-3"><button onclick="showAdminMitraLedger(${i})" class="text-blue-700 font-bold underline">Lihat transaksi</button></td></tr>`).join('')||'<tr><td colspan="7" class="p-4 text-center text-gray-400">Belum ada data mitra.</td></tr>'}</tbody></table><div id="adminMitraLedgerDetail" class="mt-3"></div>`;
             window.adminLedgerSummaries=summary;window.adminLedgerAllRows=all;
         };
         window.showAdminMitraLedger=function(i){const m=(window.adminLedgerSummaries||[])[i];if(!m)return;const rows=window.buildMitraLedgerRows(m.email,document.getElementById('adminLedgerPeriod')?.value||'month');const el=document.getElementById('adminMitraLedgerDetail');if(!el)return;el.innerHTML=`<div class="border rounded-lg p-3 bg-white"><div class="font-black mb-2">${m.name} — rincian aktivitas</div><div class="overflow-x-auto"><table class="min-w-full text-xs"><thead><tr><th class="p-2 text-left">Tanggal</th><th class="p-2 text-left">Transaksi</th><th class="p-2 text-left">Status</th><th class="p-2 text-right">Nilai</th><th class="p-2 text-right">Fee</th><th class="p-2 text-right">Bersih</th></tr></thead><tbody>${rows.map(r=>`<tr class="border-t"><td class="p-2">${window.dateLabel(r.ts)}</td><td class="p-2">${r.title}</td><td class="p-2">${r.status}</td><td class="p-2 text-right">${formatRp(r.amount)}</td><td class="p-2 text-right">${formatRp(r.fee)}</td><td class="p-2 text-right">${formatRp(r.net)}</td></tr>`).join('')||'<tr><td colspan="6" class="p-3 text-center text-gray-400">Tidak ada aktivitas di periode ini.</td></tr>'}</tbody></table></div></div>`;};
-        window.downloadAdminLedgerPDF=function(){const p=document.getElementById('adminLedgerPeriod')?.value||'month';const b=window.periodBounds(p);const rows=(window.adminLedgerAllRows||[]).map(r=>[r.mitra,r.email,window.dateLabel(r.ts),r.title,r.status,formatRp(r.amount),formatRp(r.fee),formatRp(r.net)]);window.pdfFromRows('OtoLink - Rekap Aktivitas Seluruh Mitra',`${b.label} (${b.start.toLocaleDateString('id-ID')} - ${new Date(b.end-1).toLocaleDateString('id-ID')})`,['Nama Mitra','Email','Tanggal','Transaksi/Aktivitas','Status','Nilai','Fee aplikasi','Bersih'],rows,`OtoLink-Rekap-Mitra-${p}.pdf`);};
+        window.downloadAdminLedgerPDF=function(){const p=document.getElementById('adminLedgerPeriod')?.value||'month';const b=window.periodBounds(p);const rows=(window.adminLedgerAllRows||[]).map(r=>[r.mitra,r.email,window.dateLabel(r.ts),r.title,r.status,formatRp(r.amount),formatRp(r.fee),formatRp(r.net)]);window.pdfFromRows('OtoLink - Rekap Aktivitas Seluruh Mitra',`${b.label} (${b.start.toLocaleDateString('id-ID')} - ${new Date(b.end-1).toLocaleDateString('id-ID')})`,['Nama Mitra','Email','Tanggal','Transaksi/Aktivitas','Status','Nilai','Fee 5%','Bersih'],rows,`OtoLink-Rekap-Mitra-${p}.pdf`);};
 
         window.loadMitraData = function() {
             const dc = document.getElementById('dashboardContent');
@@ -2480,11 +2195,6 @@
                         <div><label class="block text-[11px] font-bold text-gray-600 mb-1">Jasa Sopir Dalam Kota (Rp/hari)</label><input type="number" min="0" id="addDriverCityPrice" value="150000" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee" placeholder="Contoh: 150000"></div>
                         <div><label class="block text-[11px] font-bold text-gray-600 mb-1">Jasa Sopir Luar Kota (Rp/hari)</label><input type="number" min="0" id="addDriverOutsidePrice" value="250000" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee" placeholder="Contoh: 250000"></div>
                     </div>
-                    <div class="mt-3 p-3 rounded-lg border border-amber-200 bg-amber-50">
-                        <label class="block text-[11px] font-bold text-amber-900 mb-1">Uang Jaminan Lepas Kunci (Rp)</label>
-                        <input type="number" min="0" step="10000" id="addSecurityDepositAmount" value="2000000" class="w-full border border-amber-300 p-2.5 rounded text-sm" placeholder="Contoh: 2000000">
-                        <p class="text-[10px] text-amber-800 mt-1">Mitra bebas menentukan nominal jaminan untuk mobil ini. Nominal akan ditampilkan kepada pelanggan saat memilih Lepas Kunci.</p>
-                    </div>
                 </div>
                 <div class="mt-4 p-4 rounded-xl border bg-orange-50/50">
                     <p class="text-xs font-black text-gray-800 mb-1">Jenis Durasi Sewa yang Dilayani</p>
@@ -2542,10 +2252,10 @@
             if(cars.length === 0) { list.innerHTML = '<p class="text-sm text-gray-400 text-center py-4">Belum ada iklan.</p>'; return; }
             cars.forEach(car => {
                 let badge = car.status === 'approved' ? `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">Disetujui</span>` : `<span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded text-[10px] font-bold">Menunggu</span>`;
-                if(car.status === 'pending_payment') badge = `<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-[10px] font-bold">Pending Bayar ${money(car.partnerAdFeeAmount ?? window.PARTNER_AD_FEE_AMOUNT ?? 11200)}</span>`;
+                if(car.status === 'pending_payment') badge = `<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-[10px] font-bold">Pending Bayar Rp 11.200</span>`;
                 if(car.isBooked) badge += ` <span class="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold shadow-sm animate-pulse">Sedang Disewa</span>`;
                 
-                const imgs = window.getCarImages(car); list.innerHTML += `<div class="border p-3 rounded-lg hover:bg-gray-50 transition"><div class="flex items-center gap-3"><button onclick="openCarDetail('${car.id}')" class="shrink-0"><img src="${imgs[0] || car.img}" class="w-20 h-14 object-cover rounded bg-gray-200"></button><div class="flex-grow min-w-0"><p class="font-bold text-sm text-gray-800 truncate">${car.name}</p><p class="text-xs text-gray-500">${formatRp(car.priceDay)} • <i class="ph-fill ph-camera"></i> ${imgs.length || 1} foto</p><p class="text-[10px] text-gray-400 mt-1">Layanan durasi: ${[car.allow24h!==false?'24 Jam':'',car.allow12h!==false?'12 Jam':'',car.allowHourly!==false?'Per Jam':'',car.allowMonthly===true?'Bulanan':''].filter(Boolean).join(' • ') || 'Tidak aktif'}</p><p class="text-[10px] text-blue-700 mt-1">Mode: ${[car.allowSelfDrive!==false?'Lepas kunci':'',car.allowDriverCity!==false?'Sopir dalam kota ('+formatRp(car.driverCityPrice??150000)+')':'',car.allowDriverOutside!==false?'Sopir luar kota ('+formatRp(car.driverOutsidePrice??250000)+')':''].filter(Boolean).join(' • ') || 'Belum diatur'}</p>${car.allowSelfDrive!==false?`<p class="text-[10px] text-amber-700 font-bold mt-1">Jaminan Lepas Kunci: ${formatRp(car.securityDepositAmount??2000000)}</p>`:''}<div class="mt-1">${badge}</div>${window.carRatingStatusHtml(car.id)}</div></div><div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t"><button onclick="openCarDetail('${car.id}')" class="bg-blue-50 text-blue-700 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-eye"></i> Lihat</button><button onclick="openMitraCarEdit('${car.id}')" class="bg-yellow-50 text-yellow-700 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-pencil-simple"></i> Edit</button><button onclick="deleteMitraCar('${car.id}')" class="bg-red-50 text-red-600 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-trash"></i> Hapus</button></div></div>`;
+                const imgs = window.getCarImages(car); list.innerHTML += `<div class="border p-3 rounded-lg hover:bg-gray-50 transition"><div class="flex items-center gap-3"><button onclick="openCarDetail('${car.id}')" class="shrink-0"><img src="${imgs[0] || car.img}" class="w-20 h-14 object-cover rounded bg-gray-200"></button><div class="flex-grow min-w-0"><p class="font-bold text-sm text-gray-800 truncate">${car.name}</p><p class="text-xs text-gray-500">${formatRp(car.priceDay)} • <i class="ph-fill ph-camera"></i> ${imgs.length || 1} foto</p><p class="text-[10px] text-gray-400 mt-1">Layanan durasi: ${[car.allow24h!==false?'24 Jam':'',car.allow12h!==false?'12 Jam':'',car.allowHourly!==false?'Per Jam':'',car.allowMonthly===true?'Bulanan':''].filter(Boolean).join(' • ') || 'Tidak aktif'}</p><p class="text-[10px] text-blue-700 mt-1">Mode: ${[car.allowSelfDrive!==false?'Lepas kunci':'',car.allowDriverCity!==false?'Sopir dalam kota ('+formatRp(car.driverCityPrice??150000)+')':'',car.allowDriverOutside!==false?'Sopir luar kota ('+formatRp(car.driverOutsidePrice??250000)+')':''].filter(Boolean).join(' • ') || 'Belum diatur'}</p><div class="mt-1">${badge}</div></div></div><div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t"><button onclick="openCarDetail('${car.id}')" class="bg-blue-50 text-blue-700 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-eye"></i> Lihat</button><button onclick="openMitraCarEdit('${car.id}')" class="bg-yellow-50 text-yellow-700 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-pencil-simple"></i> Edit</button><button onclick="deleteMitraCar('${car.id}')" class="bg-red-50 text-red-600 py-2 rounded text-[11px] font-bold"><i class="ph-bold ph-trash"></i> Hapus</button></div></div>`;
             });
         };
 
@@ -2571,21 +2281,11 @@
             if(!all.length){list.innerHTML='<p class="text-sm text-gray-400 text-center py-4">Belum ada transaksi.</p>';return;}
             all.forEach(o=>{
                 const isOwner=o.ownerEmail===window.currentUser.email;
-                const title=isOwner?`<span class="text-blue-600 font-bold text-xs"><i class="ph-fill ph-arrow-down-left"></i> Penyewaan unit Anda</span>`:`<span class="text-blue-600 font-bold text-xs"><i class="ph-fill ph-arrow-up-right"></i> Anda menyewa mobil</span>`;
+                const title=isOwner?`<span class="text-blue-600 font-bold text-xs"><i class="ph-fill ph-arrow-down-left"></i> Penyewaan unit Anda</span>`:`<span class="text-orange-600 font-bold text-xs"><i class="ph-fill ph-arrow-up-right"></i> Anda menyewa mobil</span>`;
                 const stat=o.status==='paid'?'<span class="text-green-600 font-bold text-xs">Aktif</span>':o.status==='completion_requested'?'<span class="text-blue-600 font-bold text-xs">Proses Selesai</span>':o.status==='completed'?'<span class="text-gray-500 font-bold text-xs">Selesai</span>':'<span class="text-yellow-600 font-bold text-xs">Pending</span>';
                 const rate=isOwner && o.status==='completed' ? (o.partnerCustomerRating ? `<div class="mt-3 bg-blue-50 p-2 rounded text-xs"><b>Penilaian pelanggan:</b> ${window.ratingStars(o.partnerCustomerRating)} ${o.partnerCustomerRating}/5</div>` : `<button type="button" onclick="openPartnerRating('${o.id}')" class="mt-3 w-full bg-yellow-500 text-white py-2.5 rounded-lg text-xs font-black"><i class="ph-fill ph-star mr-1"></i>NILAI PELANGGAN</button>`) : '';
-                list.innerHTML+=`<div class="border p-3 rounded hover:bg-gray-50 transition"><div class="flex justify-between mb-1">${title}${stat}</div><p class="font-semibold text-sm text-gray-800">${o.carName||'Mobil'}</p><p class="text-[10px] text-gray-500">${isOwner?'Pelanggan: '+(o.customerName||o.customerEmail||'-'):''}</p><div class="flex justify-between mt-2 pt-2 border-t"><p class="text-xs text-gray-500">${o.orderId||'-'}</p><p class="font-black text-shopee text-sm">${formatRp(o.totalAmount||0)}</p></div>${o.service==='lepas_kunci'?`<div class="mt-2 bg-amber-50 rounded p-2 text-[10px] text-amber-900">Jaminan ${formatRp(o.securityDepositAmount||2000000)} • ${o.depositStatus==='refunded'?'Sudah dikembalikan':o.depositStatus==='return_eligible'?'Sewa selesai — dapat ajukan pengembalian': 'Ditahan sampai pemeriksaan unit'}<button onclick="openRentalDocs('${o.id}')" class="block mt-1 font-bold underline">Lihat dokumen SIM/KTP</button><p class="mt-1">SIM dan KTP asli harus ditunjukkan saat serah terima.</p>${!isOwner&&o.depositStatus==='return_eligible'&&o.depositWithdrawalStatus!=='requested'&&o.depositWithdrawalStatus!=='processing'&&o.depositWithdrawalStatus!=='completed'?`<button onclick="requestSecurityDepositWithdrawal('${o.id}')" class="mt-2 w-full bg-green-600 text-white rounded px-3 py-2 text-xs font-bold">Ajukan Transfer Jaminan</button>`:''}${!isOwner&&['requested','processing'].includes(o.depositWithdrawalStatus)?`<p class="mt-2 font-bold">Pengembalian jaminan: ${o.depositWithdrawalStatus==='requested'?'Menunggu admin':'Sedang diproses admin'}</p>`:''}${!isOwner&&o.depositWithdrawalStatus==='completed'?`<p class="mt-2 text-green-700 font-bold">Jaminan telah ditransfer • ${formatRp(o.depositRefundNet||0)}</p>`:''}</div>`:''}${o.service==='lepas_kunci'&&isOwner&&o.customerCompletionConfirmed&&o.status!=='completed'&&!o.ownerReturnConditionOk?`<button onclick="ownerConfirmVehicleReturn('${o.id}')" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg text-xs font-bold">Konfirmasi Unit Kembali & Kondisi OK</button>`:''}${o.service==='lepas_kunci'&&isOwner&&o.ownerReturnConditionOk?`<p class="mt-2 text-xs text-green-700 font-bold">Pemilik telah menyatakan unit kembali dalam kondisi OK.</p>`:''}${rate}</div>`;
+                list.innerHTML+=`<div class="border p-3 rounded hover:bg-gray-50 transition"><div class="flex justify-between mb-1">${title}${stat}</div><p class="font-semibold text-sm text-gray-800">${o.carName||'Mobil'}</p><p class="text-[10px] text-gray-500">${isOwner?'Pelanggan: '+(o.customerName||o.customerEmail||'-'):''}</p><div class="flex justify-between mt-2 pt-2 border-t"><p class="text-xs text-gray-500">${o.orderId||'-'}</p><p class="font-black text-shopee text-sm">${formatRp(o.totalAmount||0)}</p></div>${o.service==='lepas_kunci'?`<div class="mt-2 bg-amber-50 rounded p-2 text-[10px] text-amber-900">Jaminan ${formatRp(o.securityDepositAmount||2000000)} • ${o.depositStatus==='refunded'?'Sudah dikembalikan':o.depositStatus==='return_eligible'?'Sewa selesai — dapat ajukan pengembalian': 'Ditahan sampai pemeriksaan unit'}<button onclick="openRentalDocs('${o.id}')" class="block mt-1 font-bold underline">Lihat dokumen SIM/KTP</button><p class="mt-1">SIM dan KTP asli harus ditunjukkan saat serah terima.</p>${!isOwner&&o.depositStatus==='return_eligible'&&o.depositWithdrawalStatus!=='requested'&&o.depositWithdrawalStatus!=='processing'&&o.depositWithdrawalStatus!=='completed'?`<button onclick="requestSecurityDepositWithdrawal('${o.id}')" class="mt-2 w-full bg-green-600 text-white rounded px-3 py-2 text-xs font-bold">Ajukan Transfer Jaminan</button>`:''}${!isOwner&&['requested','processing'].includes(o.depositWithdrawalStatus)?`<p class="mt-2 font-bold">Pengembalian jaminan: ${o.depositWithdrawalStatus==='requested'?'Menunggu admin':'Sedang diproses admin'}</p>`:''}${!isOwner&&o.depositWithdrawalStatus==='completed'?`<p class="mt-2 text-green-700 font-bold">Jaminan telah ditransfer • ${formatRp(o.depositRefundNet||0)}</p>`:''}</div>`:''}${rate}</div>`;
             });
-        };
-
-        window.ownerConfirmVehicleReturn = async function(orderId) {
-            const o=(window.ordersData||[]).find(x=>x.id===orderId);
-            const email=String(window.currentUser?.email||'').trim().toLowerCase();
-            if(!o||String(o.ownerEmail||'').trim().toLowerCase()!==email||o.service!=='lepas_kunci') return window.showToast('Hanya pemilik iklan terkait yang dapat mengonfirmasi kondisi unit.',false);
-            if(!o.customerCompletionConfirmed) return window.showToast('Menunggu pelanggan menyatakan pengembalian unit terlebih dahulu.',false);
-            if(o.ownerReturnConditionOk) return window.showToast('Kondisi unit sudah dikonfirmasi.',false);
-            if(!confirm('Pastikan kendaraan sudah diterima kembali dan kondisinya sudah diperiksa. Konfirmasi kondisi unit OK?')) return;
-            try { await window.fsUpdateDoc('orders',o.id,{ownerReturnConditionOk:true,ownerReturnConditionOkAt:Date.now(),ownerReturnConditionOkBy:window.currentUser.email}); Object.assign(o,{ownerReturnConditionOk:true,ownerReturnConditionOkAt:Date.now(),ownerReturnConditionOkBy:window.currentUser.email}); window.showToast('Konfirmasi kondisi unit tersimpan. Admin dapat melanjutkan pemeriksaan transaksi.'); window.loadMitraData(); } catch(err) { console.error(err); window.showToast('Konfirmasi gagal disimpan: '+(err.message||''),false); }
         };
 
         window.requestSecurityDepositWithdrawal = async function(orderId) {
@@ -2654,7 +2354,6 @@
                 const allowDriverOutside = !!document.getElementById('addAllowDriverOutside')?.checked;
                 const driverCityPrice = Math.max(0, parseInt(document.getElementById('addDriverCityPrice')?.value || '0'));
                 const driverOutsidePrice = Math.max(0, parseInt(document.getElementById('addDriverOutsidePrice')?.value || '0'));
-                const securityDepositAmount = Math.max(0, parseInt(document.getElementById('addSecurityDepositAmount')?.value || '2000000'));
                 const imgFiles = window.collectCarPhotoSlots('addCarImg');
 
                 if(!name || !price || !seat) throw new Error('Nama mobil, harga, dan jumlah kursi wajib diisi.');
@@ -2664,23 +2363,20 @@
                 if(!allowSelfDrive && !allowDriverCity && !allowDriverOutside) throw new Error('Pilih minimal satu layanan: lepas kunci atau dengan sopir.');
                 if(allowDriverCity && !(driverCityPrice > 0)) throw new Error('Isi jasa sopir dalam kota dengan nilai lebih dari Rp0.');
                 if(allowDriverOutside && !(driverOutsidePrice > 0)) throw new Error('Isi jasa sopir luar kota dengan nilai lebih dari Rp0.');
-                if(allowSelfDrive && !(securityDepositAmount > 0)) throw new Error('Uang jaminan lepas kunci harus lebih dari Rp0.');
 
                 window.setPartnerAdProgress(`Memproses ${imgFiles.length} foto...`, true);
                 const photoUrls = await window.uploadCarImages(imgFiles, window.currentUser.email);
 
                 const myCars = window.carsData.filter(c => c.ownerPhone === window.currentUser.email && c.status !== 'deleted');
                 const isPaidAd = myCars.length >= 1;
-                const partnerAdFeeAmount = isPaidAd ? Math.max(0, Number(window.PARTNER_AD_FEE_AMOUNT ?? 11200)) : 0;
                 const carData = {
                     name, category:cat, priceDay:price, seat,
                     allow24h, allow12h, allowHourly, allowMonthly, monthlyPrice,
                     allowSelfDrive, allowDriverCity, allowDriverOutside,
-                    driverCityPrice, driverOutsidePrice, securityDepositAmount,
+                    driverCityPrice, driverOutsidePrice,
                     ownerPhone:window.currentUser.email,
                     ownerName:window.currentUser.name || '',
                     status:isPaidAd ? 'pending_payment' : 'pending',
-                    partnerAdFeeAmount, adFeePaid:false, adFeeCurrency:'IDR',
                     timestamp:Date.now(),
                     updatedAt:Date.now(),
                     images:photoUrls,
@@ -2730,8 +2426,6 @@
             try {
                 const data = JSON.parse(decodeURIComponent(dataStr));
                 data.status = 'pending_payment';
-                data.partnerAdFeeAmount = Math.max(0, Number(window.PARTNER_AD_FEE_AMOUNT ?? 11200));
-                data.adFeePaid = false; data.adFeeCurrency = 'IDR';
                 data.adminNotifUnread = true;
                 data.updatedAt = Date.now();
                 const r = await addDoc(collection(db,'cars'),data);
@@ -3007,9 +2701,7 @@
             {key:'all_cars', label:'Kelola Semua Iklan', tab:'adAllCars'},
             {key:'banner', label:'Banner / Carousel', tab:'adBanner'},
             {key:'chat', label:'Chat User & Mitra', tab:'adChat'},
-            {key:'ratings', label:'Riwayat Penilaian', tab:'adRatings'},
-            {key:'fee_settings', label:'Pengaturan Fee', tab:'adFeeSettings'},
-            {key:'portal_links', label:'Pengaturan Link Portal', tab:'adPortalLinks'}
+            {key:'ratings', label:'Riwayat Penilaian', tab:'adRatings'}
         ];
         window.isSuperAdmin = () => !!(window.currentUser?.isSuperAdmin || window.currentUser?.email === 'admin');
         window.hasAdminPermission = function(key) {
@@ -3129,15 +2821,9 @@
 
 
         window.getCarRatingSummary=function(carId){
-            const rr=(window.ordersData||[]).filter(o=>String(o.carId||'')===String(carId||'') && Number(o.customerUnitRating)>0);
+            const rr=(window.ordersData||[]).filter(o=>o.carId===carId && o.customerUnitRating);
             const avg=rr.length?rr.reduce((s,o)=>s+Number(o.customerUnitRating),0)/rr.length:0;
-            return {avg,count:rr.length,score:avg?Math.round(avg*10)/10:0};
-        };
-        window.carRatingStatusHtml=function(carId){
-            const r=window.getCarRatingSummary(carId);
-            if(!r.count) return '<p class="text-[10px] text-gray-400 mt-1"><i class="ph-fill ph-star mr-1"></i>Belum ada penilaian customer</p>';
-            const rounded=Math.round(r.avg);
-            return `<div class="mt-1 flex flex-wrap items-center gap-1 text-[11px]" title="Rata-rata penilaian dari ${r.count} customer"><span class="text-yellow-500 tracking-tight">${window.ratingStars(rounded)}</span><b class="text-gray-800">${r.score.toFixed(1)}/5</b><span class="text-gray-500">(${r.count} penilaian)</span></div>`;
+            return {avg,count:rr.length};
         };
         // ===== SISTEM PENILAIAN SETELAH SEWA SELESAI =====
         window.ratingLabel = n => ({5:'Puas Sekali',4:'Puas',3:'Cukup',2:'Kurang Puas',1:'Buruk'})[Number(n)] || '-';
@@ -3226,52 +2912,6 @@
             ${o.customerUnitRating?`<div class="mt-3 p-3 bg-yellow-50 rounded-lg"><p class="text-xs font-black">Pelanggan → Mobil / Sopir</p><p class="text-sm mt-1">Mobil: ${window.ratingStars(o.customerUnitRating)} <b>${o.customerUnitRating}/5 ${window.ratingLabel(o.customerUnitRating)}</b></p>${o.customerDriverRating?`<p class="text-sm">Sopir: ${window.ratingStars(o.customerDriverRating)} <b>${o.customerDriverRating}/5 ${window.ratingLabel(o.customerDriverRating)}</b></p>`:''}${o.customerRatingComment?`<p class="text-xs mt-2">“${o.customerRatingComment}”</p>`:''}</div>`:''}
             ${o.partnerCustomerRating?`<div class="mt-2 p-3 bg-blue-50 rounded-lg"><p class="text-xs font-black">Mitra → Pelanggan <span class="text-[9px] text-red-500">(INTERNAL ADMIN)</span></p><p class="text-sm mt-1">${window.ratingStars(o.partnerCustomerRating)} <b>${o.partnerCustomerRating}/5 ${window.ratingLabel(o.partnerCustomerRating)}</b></p>${o.partnerCustomerRatingComment?`<p class="text-xs mt-2">“${o.partnerCustomerRatingComment}”</p>`:''}</div>`:''}</div>`).join('')}</div>`:`<div class="p-10 text-center text-gray-400 border border-dashed rounded-xl">Belum ada transaksi yang dinilai.</div>`}`;
         };
-        // ===== PENGATURAN FEE TRANSAKSI DAN IKLAN MITRA =====
-        window.renderAdminFeeSettings = function() {
-            const box = document.getElementById('adFeeSettings');
-            if(!box) return;
-            const rate = Math.max(0, Math.min(50, Number(window.RENTAL_PLATFORM_FEE_RATE || 0) * 100));
-            const adFee = Math.max(0, Number(window.PARTNER_AD_FEE_AMOUNT ?? 11200));
-            const cfg = (window.appSettingsData || []).find(x => x.type === 'config') || {};
-            box.innerHTML = `<div class="max-w-3xl">
-              <div class="mb-5 border-b pb-4"><h3 class="text-xl font-black text-gray-900"><i class="ph-fill ph-percent text-green-600 mr-2"></i>Pengaturan Fee OtoLink</h3><p class="text-sm text-gray-500 mt-1">Atur persentase pendapatan OtoLink dari transaksi sewa dan biaya iklan yang dikenakan kepada mitra. Perubahan berlaku untuk transaksi/iklan baru.</p></div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border rounded-xl p-4 bg-blue-50"><label for="adminRentalFeeRate" class="block text-sm font-black text-blue-900 mb-1">Admin fee transaksi sewa</label><div class="flex items-center gap-2"><input id="adminRentalFeeRate" type="number" min="0" max="50" step="0.1" value="${rate}" class="w-full border rounded-lg p-3 bg-white text-lg font-black"><span class="font-black text-blue-900">%</span></div><p class="text-xs text-blue-800 mt-2">Contoh: nilai sewa Rp1.000.000 dengan fee 5% menghasilkan fee OtoLink Rp50.000.</p></div>
-                <div class="border rounded-xl p-4 bg-amber-50"><label for="adminPartnerAdFee" class="block text-sm font-black text-amber-900 mb-1">Biaya iklan mitra</label><div class="flex items-center gap-2"><span class="font-bold text-amber-900">Rp</span><input id="adminPartnerAdFee" type="number" min="0" step="500" value="${adFee}" class="w-full border rounded-lg p-3 bg-white text-lg font-black"></div><p class="text-xs text-amber-800 mt-2">Iklan pertama mitra tetap gratis. Iklan berikutnya menggunakan nominal ini dan menunggu pemeriksaan pembayaran oleh Admin.</p></div>
-              </div>
-              <div class="mt-4 border rounded-xl p-4 bg-gray-50"><p class="text-sm font-bold text-gray-800">Simulasi fee transaksi</p><div class="flex items-center gap-2 mt-2"><span class="text-sm text-gray-600">Nilai sewa Rp</span><input id="adminFeeExampleGross" type="number" min="0" step="10000" value="1000000" oninput="previewAdminFeeSettings()" class="border rounded-lg p-2 w-40"><span id="adminFeeExampleResult" class="text-sm font-black text-green-700">Fee OtoLink: Rp50.000</span></div></div>
-              <div class="mt-5 flex flex-wrap gap-2"><button onclick="saveAdminFeeSettings()" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-black"><i class="ph-bold ph-floppy-disk mr-1"></i>Simpan Pengaturan Fee</button><button onclick="renderAdminFeeSettings()" class="border bg-white px-4 py-3 rounded-xl font-bold">Muat Ulang</button></div>
-              <p class="text-[11px] text-gray-500 mt-3">Catatan: perubahan fee tidak mengubah transaksi lama yang sudah tersimpan. Untuk iklan berbayar, Admin tetap harus memverifikasi pembayaran sebelum menyetujui iklan.</p>
-            </div>`;
-            window.previewAdminFeeSettings();
-        };
-        window.previewAdminFeeSettings = function() {
-            const gross = Math.max(0, Number(document.getElementById('adminFeeExampleGross')?.value || 0));
-            const rate = Math.max(0, Math.min(50, Number(document.getElementById('adminRentalFeeRate')?.value || 0)));
-            const out = document.getElementById('adminFeeExampleResult');
-            if(out) out.textContent = 'Fee OtoLink: ' + formatRp(Math.round(gross * rate / 100)) + ' • Bersih mitra: ' + formatRp(Math.max(0, gross - Math.round(gross * rate / 100)));
-        };
-        window.saveAdminFeeSettings = async function() {
-            if(window.currentUser?.role !== 'admin') return window.showToast('Hanya Admin yang dapat mengatur fee.', false);
-            if(!window.isSuperAdmin() && !window.hasAdminPermission('fee_settings')) return window.showToast('Anda tidak memiliki izin mengatur fee.', false);
-            const rate = Number(document.getElementById('adminRentalFeeRate')?.value);
-            const adFee = Number(document.getElementById('adminPartnerAdFee')?.value);
-            if(!Number.isFinite(rate) || rate < 0 || rate > 50) return window.showToast('Admin fee transaksi harus 0 sampai 50%.', false);
-            if(!Number.isFinite(adFee) || adFee < 0 || adFee > 100000000) return window.showToast('Biaya iklan harus berupa nominal Rp0 atau lebih.', false);
-            const payload = {type:'config', rentalPlatformFeeRate:rate/100, partnerAdFeeAmount:Math.round(adFee), feeSettingsUpdatedAt:Date.now(), feeSettingsUpdatedBy:window.currentUser.email||''};
-            try {
-                const cfg = (window.appSettingsData||[]).find(x=>x.type==='config');
-                if(cfg?.id) { await window.fsUpdateDoc('settings',cfg.id,payload); window.configDocId=cfg.id; }
-                else { const id=await window.fsAddDoc('settings',{...payload,bannerInterval:window.bannerInterval||5000}); window.configDocId=id; }
-                window.RENTAL_PLATFORM_FEE_RATE=rate/100;
-                window.PARTNER_AD_FEE_AMOUNT=Math.round(adFee);
-                window.appSettingsData=[...(window.appSettingsData||[]).filter(x=>x.type!=='config'),{...(cfg||{}),...payload,id:window.configDocId}];
-                await window.writeAdminAudit?.('fee_settings_updated',{rentalPlatformFeeRate:rate/100,partnerAdFeeAmount:Math.round(adFee)},'finance');
-                window.showToast('Pengaturan fee berhasil disimpan.');
-                window.renderAdminFeeSettings();
-            } catch(err) { console.error('Simpan pengaturan fee gagal:',err); window.showToast('Gagal menyimpan fee. Periksa koneksi Firebase dan aturan database.',false); }
-        };
-
         window.loadAdminData = function() {
             const dc = document.getElementById('dashboardContent');
             const notif = window.getAdminNotificationCounts();
@@ -3363,7 +3003,7 @@
                     </button>
 
                     <button onclick="switchAdminTab('adVerifikasi')" class="text-left p-4 rounded-xl border hover:shadow-md transition bg-orange-50 border-orange-100">
-                        <div class="flex justify-between"><p class="text-[10px] uppercase font-black text-blue-600">Iklan Mobil</p>${notif.adVerifikasi?`<span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>`:''}</div>
+                        <div class="flex justify-between"><p class="text-[10px] uppercase font-black text-orange-600">Iklan Mobil</p>${notif.adVerifikasi?`<span class="w-2.5 h-2.5 bg-red-500 rounded-full"></span>`:''}</div>
                         <p class="text-2xl font-black text-orange-700 mt-1">${totalCarsCount}</p>
                         <div class="grid grid-cols-3 gap-1 mt-2 text-[9px]"><span class="bg-yellow-100 text-yellow-700 rounded px-1 py-1 text-center">Pending ${pendingCarsCount}</span><span class="bg-green-100 text-green-700 rounded px-1 py-1 text-center">Aktif ${approvedCarsCount}</span><span class="bg-gray-100 text-gray-600 rounded px-1 py-1 text-center">Nonaktif ${rejectedCarsCount}</span></div>
                     </button>
@@ -3405,7 +3045,7 @@
                     </button>
                 </div>
                 <section class="mt-5 border rounded-xl p-4 bg-slate-50">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3"><div><h3 class="font-black text-gray-800"><i class="ph-fill ph-notebook text-blue-600 mr-1"></i> Pembukuan & Aktivitas Seluruh Mitra</h3><p class="text-xs text-gray-500">Rekap transaksi sewa, fee aplikasi sesuai pengaturan, pencairan, iklan, top up, chat, dan penilaian per mitra.</p></div><div class="flex gap-2"><select id="adminLedgerPeriod" onchange="renderAdminPartnerLedger()" class="border rounded-lg p-2 text-xs"><option value="day">Harian</option><option value="week">Mingguan</option><option value="month" selected>Bulanan</option><option value="year">Tahunan</option></select><button onclick="downloadAdminLedgerPDF()" class="bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold"><i class="ph-fill ph-file-pdf mr-1"></i> PDF Rekap</button></div></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3"><div><h3 class="font-black text-gray-800"><i class="ph-fill ph-notebook text-blue-600 mr-1"></i> Pembukuan & Aktivitas Seluruh Mitra</h3><p class="text-xs text-gray-500">Rekap transaksi sewa, fee aplikasi 5%, pencairan, iklan, top up, chat, dan penilaian per mitra.</p></div><div class="flex gap-2"><select id="adminLedgerPeriod" onchange="renderAdminPartnerLedger()" class="border rounded-lg p-2 text-xs"><option value="day">Harian</option><option value="week">Mingguan</option><option value="month" selected>Bulanan</option><option value="year">Tahunan</option></select><button onclick="downloadAdminLedgerPDF()" class="bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-bold"><i class="ph-fill ph-file-pdf mr-1"></i> PDF Rekap</button></div></div>
                     <div id="adminLedgerTotals" class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-3"></div><div id="adminPartnerLedgerTable" class="overflow-x-auto"></div>
                 </section>
             </div>
@@ -3422,8 +3062,6 @@
                 <button onclick="switchAdminTab('adBanner')" class="px-4 py-2 text-sm font-bold rounded border shadow-sm hover:bg-gray-50 admin-tab" id="tab-adBanner"><i class="ph-fill ph-image mr-1"></i> Pengaturan Banner</button>
                 <button onclick="switchAdminTab('adChat')" class="px-4 py-2 text-sm font-bold rounded border shadow-sm hover:bg-gray-50 admin-tab relative" id="tab-adChat"><i class="ph-fill ph-chats mr-1"></i> Pesan User & Mitra ${badge(notif.adChat)}</button>
                 <button onclick="switchAdminTab('adRatings')" class="px-4 py-2 text-sm font-bold rounded border shadow-sm hover:bg-gray-50 admin-tab" id="tab-adRatings"><i class="ph-fill ph-star mr-1 text-yellow-500"></i> Penilaian</button>
-                <button onclick="switchAdminTab('adFeeSettings')" class="px-4 py-2 text-sm font-bold rounded border shadow-sm hover:bg-gray-50 admin-tab" id="tab-adFeeSettings"><i class="ph-fill ph-percent mr-1 text-green-600"></i> Pengaturan Fee</button>
-                <button onclick="switchAdminTab('adPortalLinks')" class="px-4 py-2 text-sm font-bold rounded border shadow-sm hover:bg-gray-50 admin-tab" id="tab-adPortalLinks"><i class="ph-fill ph-link mr-1"></i> Link Portal</button>
                 <button onclick="openAdminManagement()" class="${window.isSuperAdmin()?'':'hidden'} px-4 py-2 text-sm font-bold rounded border shadow-sm bg-[#101827] text-white admin-tab" id="tab-adAdminManagement"><i class="ph-fill ph-users-three mr-1"></i> Admin & Hak Akses</button>
             </div>
 
@@ -3439,8 +3077,6 @@
                 <div id="adBanner" class="hidden admin-panel"></div>
                 <div id="adChat" class="hidden admin-panel"></div>
                 <div id="adRatings" class="hidden admin-panel"></div>
-                <div id="adFeeSettings" class="hidden admin-panel"></div>
-                <div id="adPortalLinks" class="hidden admin-panel"></div>
                 <div id="adAdminManagement" class="hidden admin-panel"></div>
             </div>`;
             dc.innerHTML = html;
@@ -3448,8 +3084,6 @@
             window.renderAdminPartnerLedger();
             window.renderAdminManagement();
             window.renderAdminRatings();
-            window.renderAdminFeeSettings();
-            window.renderAdminPortalLinks();
             window.applyAdminPermissions();
             if(!window.isSuperAdmin()) setTimeout(()=>window.switchAdminTab(window.getFirstAllowedAdminTab()),0);
         };
@@ -3469,11 +3103,6 @@
             const tab = document.getElementById('tab-'+tabId);
             if(panel) panel.classList.remove('hidden');
             if(tab) tab.className = "px-4 py-2 text-sm font-bold rounded border shadow-sm admin-tab bg-blue-600 text-white border-blue-600";
-            // Saat kartu/menu dipilih, arahkan admin langsung ke isi menu. Tidak perlu scroll manual.
-            if(panel) {
-                panel.style.scrollMarginTop = '14px';
-                requestAnimationFrame(() => panel.scrollIntoView({behavior:'smooth', block:'start'}));
-            }
 
             // Perbarui seluruh badge tanpa memindahkan tab yang sedang dibuka.
             const n = window.getAdminNotificationCounts();
@@ -3523,10 +3152,10 @@
                 const recentHtml = recentOrders.length ? recentOrders.map(o => `<div class="flex items-center justify-between py-2 border-b last:border-0 gap-3"><div class="min-w-0"><p class="text-sm font-bold text-gray-800 truncate">${esc(o.carName || 'Pesanan Mobil')}</p><p class="text-[10px] text-gray-500 truncate">${esc(o.orderId || '-')} • ${esc(o.customerName || o.customerEmail || '-')}</p></div><div class="text-right shrink-0"><p class="text-sm font-black text-shopee">${money(o.totalAmount)}</p><p class="text-[10px] font-bold ${o.status==='paid'?'text-green-600':o.status==='completed'?'text-gray-500':'text-yellow-600'}">${o.status==='paid'?'AKTIF':o.status==='completed'?'SELESAI':'PENDING'}</p></div></div>`).join('') : emptyBox('ph-receipt','Belum ada pesanan','Pesanan baru akan muncul otomatis di sini.');
                 c_over.innerHTML = `
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5 border-b pb-4"><div><h3 class="text-xl font-black text-gray-800">Pusat Kendali Admin</h3><p class="text-xs text-gray-500 mt-1">Lihat pekerjaan yang perlu ditangani dan kondisi operasional OtoLink.</p></div><button onclick="goHome()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-bold"><i class="ph-bold ph-house mr-1"></i> Halaman Utama</button></div>
-                ${needsAction ? `<div class="bg-orange-50 border border-orange-100 rounded-xl p-4 mb-5 flex items-center gap-3"><i class="ph-fill ph-warning-circle text-2xl text-blue-500"></i><div><p class="font-black text-orange-800 text-sm">Ada ${needsAction} item yang perlu perhatian admin</p><p class="text-xs text-orange-700">Gunakan menu di bawah untuk menindaklanjuti verifikasi, pembayaran, pencairan, atau pesan masuk.</p></div></div>` : `<div class="bg-green-50 border border-green-100 rounded-xl p-4 mb-5 flex items-center gap-3"><i class="ph-fill ph-check-circle text-2xl text-green-600"></i><div><p class="font-black text-green-800 text-sm">Tidak ada pekerjaan mendesak</p><p class="text-xs text-green-700">Semua antrean admin saat ini sudah tertangani.</p></div></div>`}
+                ${needsAction ? `<div class="bg-orange-50 border border-orange-100 rounded-xl p-4 mb-5 flex items-center gap-3"><i class="ph-fill ph-warning-circle text-2xl text-orange-500"></i><div><p class="font-black text-orange-800 text-sm">Ada ${needsAction} item yang perlu perhatian admin</p><p class="text-xs text-orange-700">Gunakan menu di bawah untuk menindaklanjuti verifikasi, pembayaran, pencairan, atau pesan masuk.</p></div></div>` : `<div class="bg-green-50 border border-green-100 rounded-xl p-4 mb-5 flex items-center gap-3"><i class="ph-fill ph-check-circle text-2xl text-green-600"></i><div><p class="font-black text-green-800 text-sm">Tidak ada pekerjaan mendesak</p><p class="text-xs text-green-700">Semua antrean admin saat ini sudah tertangani.</p></div></div>`}
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"><div class="border rounded-xl p-4 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">Pengguna</p><p class="text-2xl font-black mt-1">${userCount}</p><p class="text-[10px] text-gray-400">akun penyewa</p></div><div class="border rounded-xl p-4 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">Mitra</p><p class="text-2xl font-black mt-1">${mitraCount}</p><p class="text-[10px] text-gray-400">pemilik mobil</p></div><div class="border rounded-xl p-4 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">Mobil Aktif</p><p class="text-2xl font-black mt-1">${carCount}</p><p class="text-[10px] text-gray-400">iklan tayang</p></div><div class="border rounded-xl p-4 bg-gray-50"><p class="text-[10px] uppercase font-bold text-gray-500">Nilai Transaksi</p><p class="text-lg md:text-xl font-black text-shopee mt-1">${money(totalRevenue)}</p><p class="text-[10px] text-gray-400">paid + completed</p></div></div>
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6"><button onclick="switchAdminTab('adVerifikasi')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-list-checks text-2xl text-blue-500"></i><p class="font-bold text-sm mt-2">Verifikasi Iklan</p><p class="text-xs text-gray-500 mt-1">${pendingCarsCount} menunggu</p></button><button onclick="switchAdminTab('adPesanan')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-receipt text-2xl text-blue-600"></i><p class="font-bold text-sm mt-2">Pesanan</p><p class="text-xs text-gray-500 mt-1">${pendingOrdersCount} bayar • ${activeOrdersCount} aktif</p></button><button onclick="switchAdminTab('adTopup')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-wallet text-2xl text-green-600"></i><p class="font-bold text-sm mt-2">Top Up</p><p class="text-xs text-gray-500 mt-1">${pendingTopupCount} pending</p></button><button onclick="switchAdminTab('adPencairan')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-money text-2xl text-purple-600"></i><p class="font-bold text-sm mt-2">Pencairan</p><p class="text-xs text-gray-500 mt-1">${pendingWdCount} pengajuan</p></button><button onclick="switchAdminTab('adChat')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-chats text-2xl text-red-500"></i><p class="font-bold text-sm mt-2">Inbox</p><p class="text-xs text-gray-500 mt-1">${unreadChatCount} belum dibaca</p></button></div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><div class="border rounded-xl p-4"><div class="flex items-center justify-between mb-3"><h4 class="font-black text-gray-800">Pesanan Terbaru</h4><button onclick="switchAdminTab('adPesanan')" class="text-xs font-bold text-blue-600">Lihat semua</button></div>${recentHtml}</div><div class="border rounded-xl p-4"><h4 class="font-black text-gray-800 mb-3">Aksi Cepat Admin</h4><div class="grid grid-cols-2 gap-3"><button onclick="openCarModal()" class="bg-shopee text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-plus-circle mr-1"></i> Tambah Mobil Official</button><button onclick="switchAdminTab('adBanner')" class="bg-blue-600 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-image mr-1"></i> Kelola Banner</button><button onclick="switchAdminTab('adCustomers')" class="bg-gray-800 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-users mr-1"></i> Kelola Akun</button><button onclick="switchAdminTab('adChat')" class="bg-green-600 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-chat-circle-dots mr-1"></i> Buka Inbox</button></div><div class="mt-4 bg-blue-50 border border-blue-100 rounded-lg p-3"><p class="text-xs font-bold text-blue-800">Cara kerja Dashboard</p><p class="text-xs text-blue-700 mt-1">Data diperbarui dari Firebase. Badge merah/oranye menandakan ada pekerjaan admin yang belum selesai.</p></div></div></div>`;
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6"><button onclick="switchAdminTab('adVerifikasi')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-list-checks text-2xl text-orange-500"></i><p class="font-bold text-sm mt-2">Verifikasi Iklan</p><p class="text-xs text-gray-500 mt-1">${pendingCarsCount} menunggu</p></button><button onclick="switchAdminTab('adPesanan')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-receipt text-2xl text-blue-600"></i><p class="font-bold text-sm mt-2">Pesanan</p><p class="text-xs text-gray-500 mt-1">${pendingOrdersCount} bayar • ${activeOrdersCount} aktif</p></button><button onclick="switchAdminTab('adTopup')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-wallet text-2xl text-green-600"></i><p class="font-bold text-sm mt-2">Top Up</p><p class="text-xs text-gray-500 mt-1">${pendingTopupCount} pending</p></button><button onclick="switchAdminTab('adPencairan')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-money text-2xl text-purple-600"></i><p class="font-bold text-sm mt-2">Pencairan</p><p class="text-xs text-gray-500 mt-1">${pendingWdCount} pengajuan</p></button><button onclick="switchAdminTab('adChat')" class="border rounded-xl p-4 text-left hover:shadow-md transition"><i class="ph-fill ph-chats text-2xl text-red-500"></i><p class="font-bold text-sm mt-2">Inbox</p><p class="text-xs text-gray-500 mt-1">${unreadChatCount} belum dibaca</p></button></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><div class="border rounded-xl p-4"><div class="flex items-center justify-between mb-3"><h4 class="font-black text-gray-800">Pesanan Terbaru</h4><button onclick="switchAdminTab('adPesanan')" class="text-xs font-bold text-blue-600">Lihat semua</button></div>${recentHtml}</div><div class="border rounded-xl p-4"><h4 class="font-black text-gray-800 mb-3">Aksi Cepat Admin</h4><div class="grid grid-cols-2 gap-3"><button onclick="openCarModal()" class="bg-shopee text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-plus-circle mr-1"></i> Tambah Mobil Official</button><button onclick="switchAdminTab('adBanner')" class="bg-blue-600 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-image mr-1"></i> Kelola Banner</button><button onclick="switchAdminTab('adUsers')" class="bg-gray-800 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-users mr-1"></i> Kelola Akun</button><button onclick="switchAdminTab('adChat')" class="bg-green-600 text-white rounded-lg p-3 text-sm font-bold"><i class="ph-bold ph-chat-circle-dots mr-1"></i> Buka Inbox</button></div><div class="mt-4 bg-blue-50 border border-blue-100 rounded-lg p-3"><p class="text-xs font-bold text-blue-800">Cara kerja Dashboard</p><p class="text-xs text-blue-700 mt-1">Data diperbarui dari Firebase. Badge merah/oranye menandakan ada pekerjaan admin yang belum selesai.</p></div></div></div>`;
             }
 
             // ===== VERIFIKASI IKLAN =====
@@ -3539,8 +3168,8 @@
                 hV += helpBox('Tugas admin di menu ini','Periksa kelayakan iklan sebelum mobil tampil di halaman utama. Untuk iklan berbayar, pastikan pembayaran biaya iklan sudah diterima sebelum menyetujui.',['Periksa foto & nama mobil','Periksa harga/kursi','Cek pembayaran bila berbayar','Terima atau tolak']);
                 if(!pendingCars.length) hV += emptyBox('ph-check-circle','Semua pengajuan sudah ditangani','Iklan baru dari mitra akan muncul otomatis di sini.');
                 pendingCars.forEach(c => {
-                    const pInfo = c.status === 'pending_payment' ? `<div class="bg-red-50 border border-red-200 text-red-700 p-2 rounded text-xs font-bold mb-2">Perlu cek pembayaran ${money(c.partnerAdFeeAmount ?? window.PARTNER_AD_FEE_AMOUNT ?? 11200)} dari ${esc(c.ownerPhone)} sebelum disetujui.</div>` : `<span class="bg-green-50 text-green-700 px-2 py-1 rounded text-[10px] font-bold inline-block mb-2">Iklan Gratis Pertama</span>`;
-                    hV += `<div class="border p-3 rounded-xl mb-3 flex flex-col md:flex-row gap-4 items-start md:items-center bg-white shadow-sm"><button onclick="openAdminImage('${c.id}')" class="shrink-0"><img src="${c.img}" class="w-28 h-20 object-cover rounded-lg bg-gray-100"></button><div class="flex-grow min-w-0">${pInfo}<p class="font-black text-sm">${esc(c.name)} <span class="text-xs text-gray-500 font-normal">(${esc(c.category||'Mobil')})</span></p><p class="text-xs text-gray-600 mt-1">Pemilik: ${esc(c.ownerPhone)} • Kursi: ${esc(c.seat)}</p><p class="text-shopee font-black text-sm mt-1">${money(c.priceDay)} / hari</p>${window.carRatingStatusHtml(c.id)}</div><div class="grid grid-cols-3 md:flex gap-2 w-full md:w-auto"><button onclick="openCarModal('${c.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-xs font-bold border border-blue-100"><i class="ph-bold ph-pencil-simple mr-1"></i>Edit</button><button onclick="updateCarStatus('${c.id}','approved')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-xs font-bold">Setujui</button><button onclick="adminRejectCar('${c.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-xs font-bold border border-red-100">Tolak</button></div></div>`;
+                    const pInfo = c.status === 'pending_payment' ? `<div class="bg-red-50 border border-red-200 text-red-700 p-2 rounded text-xs font-bold mb-2">Perlu cek pembayaran Rp 11.200 dari ${esc(c.ownerPhone)} sebelum disetujui.</div>` : `<span class="bg-green-50 text-green-700 px-2 py-1 rounded text-[10px] font-bold inline-block mb-2">Iklan Gratis Pertama</span>`;
+                    hV += `<div class="border p-3 rounded-xl mb-3 flex flex-col md:flex-row gap-4 items-start md:items-center bg-white shadow-sm"><button onclick="openAdminImage('${c.id}')" class="shrink-0"><img src="${c.img}" class="w-28 h-20 object-cover rounded-lg bg-gray-100"></button><div class="flex-grow min-w-0">${pInfo}<p class="font-black text-sm">${esc(c.name)} <span class="text-xs text-gray-500 font-normal">(${esc(c.category||'Mobil')})</span></p><p class="text-xs text-gray-600 mt-1">Pemilik: ${esc(c.ownerPhone)} • Kursi: ${esc(c.seat)}</p><p class="text-shopee font-black text-sm mt-1">${money(c.priceDay)} / hari</p></div><div class="grid grid-cols-3 md:flex gap-2 w-full md:w-auto"><button onclick="openCarModal('${c.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-xs font-bold border border-blue-100"><i class="ph-bold ph-pencil-simple mr-1"></i>Edit</button><button onclick="updateCarStatus('${c.id}','approved')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-xs font-bold">Setujui</button><button onclick="adminRejectCar('${c.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-xs font-bold border border-red-100">Tolak</button></div></div>`;
                 });
                 c_adV.innerHTML = hV;
             }
@@ -3567,7 +3196,7 @@
                     else if(o.status==='completed'){statBadge='<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-[10px] font-bold">SELESAI</span>'; actionBtn=!o.isWithdrawn?`<button onclick="openAdminDisburse('${o.id}','${o.ownerEmail}',${Number(o.totalAmount)||0})" class="bg-orange-500 text-white px-3 py-1.5 rounded text-xs font-bold">Cairkan Mitra</button>`:'<span class="text-xs text-green-600 font-bold"><i class="ph-bold ph-check"></i> Sudah Cair</span>';}
                     else {statBadge=`<span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold">${esc(o.status||'-')}</span>`;}
                     const search = `${o.orderId||''} ${o.customerName||''} ${o.customerEmail||''} ${o.carName||''} ${o.ownerEmail||''}`.toLowerCase().replace(/"/g,'');
-                    const detail = `<div class="text-xs text-gray-500"><p class="font-bold text-gray-800 text-sm">${esc(o.carName||'-')}</p><p>${o.hours?esc(o.hours)+' jam':esc(o.days||1)+' hari'} • ${new Date(o.timestamp||Date.now()).toLocaleDateString('id-ID')}</p><p class="text-[10px] mt-1"><b>Jadwal:</b> ${esc(o.pickupDate||'-')} ${esc(o.pickupTime||'')} → ${esc(o.endDate||'-')} ${esc(o.endTime||'')}</p><p class="text-[10px] mt-1 ${o.customerCompletionConfirmed?'text-green-600':'text-gray-400'}">Pelanggan: ${o.customerCompletionConfirmed?'✓ menyatakan selesai':'belum konfirmasi selesai'}</p>${(o.service&&o.service!=='lepas_kunci')?`<p class="text-[10px] ${o.driverCompletionConfirmed?'text-green-600':'text-purple-600'}">Laporan sopir: ${o.driverCompletionConfirmed?'✓ cocok / selesai':'menunggu konfirmasi'}</p>`:''}${o.service==='dengan_supir_luar_kota'?'<p class="text-purple-600 font-bold text-[10px] uppercase">Dengan Sopir - Luar Kota</p>':(o.service==='dengan_supir_dalam_kota'||o.service==='dengan_supir')?'<p class="text-blue-600 font-bold text-[10px] uppercase">Dengan Sopir - Dalam Kota</p>':''}<p class="mt-1"><span class="font-semibold">Jemput:</span> ${esc(o.pickup||'-')}<br><span class="font-semibold">Tujuan:</span> ${esc(o.dest||'-')}</p>${o.payMethod==='bank'? (o.paymentProof?`<div class="mt-2 border rounded-lg p-2 bg-blue-50"><p class="text-xs font-bold text-blue-800">Bukti transfer pelanggan terlampir</p><a href="${o.paymentProof}" target="_blank" rel="noopener" class="text-xs underline text-blue-700">Buka bukti transfer</a><img src="${o.paymentProof}" alt="Bukti transfer pembayaran" class="mt-2 max-h-40 max-w-full object-contain rounded border bg-white"></div>`:`<p class="mt-2 text-xs font-bold text-red-600">Bukti transfer belum diunggah.</p>`):''}${o.service==='lepas_kunci'?`<p class="text-[10px] text-amber-700 font-bold mt-2">Jaminan ${money(o.securityDepositAmount||2000000)} • ${esc(o.depositStatus||'held')}</p><button onclick="openRentalDocs('${o.id}')" class="mt-1 bg-amber-100 text-amber-900 px-2 py-1 rounded text-[10px] font-bold">Lihat Dokumen SIM/KTP</button>`:''}<p class="text-shopee font-black mt-2 text-sm">${money(o.totalAmount)}</p><div class="mt-1 text-[10px] text-gray-500"><span>Fee OtoLink (${Math.round(Number(o.platformFeeRate ?? window.RENTAL_PLATFORM_FEE_RATE)*1000)/10}%): <b>${money(o.platformFee ?? window.getRentalFeeBreakdown(o.totalAmount).fee)}</b></span><br><span>Diterima Mitra: <b class="text-green-600">${money(o.ownerNetAmount ?? window.getRentalFeeBreakdown(o.totalAmount).net)}</b></span></div></div>`;
+                    const detail = `<div class="text-xs text-gray-500"><p class="font-bold text-gray-800 text-sm">${esc(o.carName||'-')}</p><p>${o.hours?esc(o.hours)+' jam':esc(o.days||1)+' hari'} • ${new Date(o.timestamp||Date.now()).toLocaleDateString('id-ID')}</p><p class="text-[10px] mt-1"><b>Jadwal:</b> ${esc(o.pickupDate||'-')} ${esc(o.pickupTime||'')} → ${esc(o.endDate||'-')} ${esc(o.endTime||'')}</p><p class="text-[10px] mt-1 ${o.customerCompletionConfirmed?'text-green-600':'text-gray-400'}">Pelanggan: ${o.customerCompletionConfirmed?'✓ menyatakan selesai':'belum konfirmasi selesai'}</p>${(o.service&&o.service!=='lepas_kunci')?`<p class="text-[10px] ${o.driverCompletionConfirmed?'text-green-600':'text-purple-600'}">Laporan sopir: ${o.driverCompletionConfirmed?'✓ cocok / selesai':'menunggu konfirmasi'}</p>`:''}${o.service==='dengan_supir_luar_kota'?'<p class="text-purple-600 font-bold text-[10px] uppercase">Dengan Sopir - Luar Kota</p>':(o.service==='dengan_supir_dalam_kota'||o.service==='dengan_supir')?'<p class="text-blue-600 font-bold text-[10px] uppercase">Dengan Sopir - Dalam Kota</p>':''}<p class="mt-1"><span class="font-semibold">Jemput:</span> ${esc(o.pickup||'-')}<br><span class="font-semibold">Tujuan:</span> ${esc(o.dest||'-')}</p>${o.service==='lepas_kunci'?`<p class="text-[10px] text-amber-700 font-bold mt-2">Jaminan ${money(o.securityDepositAmount||2000000)} • ${esc(o.depositStatus||'held')}</p><button onclick="openRentalDocs('${o.id}')" class="mt-1 bg-amber-100 text-amber-900 px-2 py-1 rounded text-[10px] font-bold">Lihat Dokumen SIM/KTP</button>`:''}<p class="text-shopee font-black mt-2 text-sm">${money(o.totalAmount)}</p><div class="mt-1 text-[10px] text-gray-500"><span>Fee OtoLink 5%: <b>${money(o.platformFee ?? window.getRentalFeeBreakdown(o.totalAmount).fee)}</b></span><br><span>Diterima Mitra: <b class="text-green-600">${money(o.ownerNetAmount ?? window.getRentalFeeBreakdown(o.totalAmount).net)}</b></span></div></div>`;
                     hP += `<tr data-admin-order-row data-status="${esc(o.status||'')}" data-search="${esc(search)}"><td class="p-3 text-xs font-bold">${esc(o.orderId||'-')}</td><td class="p-3 text-xs"><p class="font-semibold">${esc(o.customerName||o.customerEmail||'-')}</p><p class="text-gray-500">Mitra: ${esc(o.ownerEmail||'-')}</p><p class="text-gray-400 mt-1">Bayar: ${esc(o.payMethod||'-')}</p></td><td class="p-3">${detail}</td><td class="p-3">${statBadge}</td><td class="p-3">${actionBtn}</td></tr>`;
                 });
                 c_adP.innerHTML = hP + `</tbody></table></div><p id="adminOrderNoResult" class="hidden text-center text-xs text-gray-400 py-5">Tidak ada pesanan yang cocok dengan filter.</p>`;
@@ -3583,7 +3212,7 @@
                 hT += helpBox('Tugas admin di menu ini','Cocokkan pengajuan top up dengan mutasi rekening perusahaan. Hanya tekan ACC Saldo bila dana benar-benar sudah masuk.',['Cek nama pengirim','Cek nominal','Cocokkan waktu transfer','ACC atau Tolak']);
                 hT += `<h4 class="font-black text-sm text-gray-700 mb-3">Menunggu Verifikasi</h4>`;
                 if(!pending.length) hT += emptyBox('ph-check-circle','Tidak ada top up menunggu','Semua pengajuan top up saat ini sudah diproses.');
-                pending.forEach(t => { hT += `<div class="border p-4 rounded-xl mb-3 bg-white shadow-sm"><div class="flex flex-col md:flex-row md:items-start justify-between gap-3"><div class="text-sm"><p class="font-bold">${esc(t.name||'-')} <span class="text-xs font-normal text-gray-500">(${esc(t.email||'-')})</span></p><p class="text-shopee font-black text-lg">${money(t.amount)}</p><p class="text-xs text-gray-400">${new Date(t.timestamp||Date.now()).toLocaleString('id-ID')}</p><p class="text-xs text-gray-600 mt-1">Rekening tujuan: BCA • PT KALIMAJA SURYA ALAM • 6044 837 263</p></div><div class="flex gap-2"><button onclick="approveTopup('${t.id}','${t.email}',${Number(t.amount)||0})" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-xs font-bold">ACC Saldo</button><button onclick="adminRejectTopup('${t.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-xs font-bold">Tolak</button></div></div>${t.transferProof?`<div class="mt-3 border rounded-lg p-3 bg-gray-50"><p class="text-xs font-bold mb-2">Bukti transfer pelanggan • ${esc(t.proofFileName||'gambar bukti')}</p><a href="${t.transferProof}" target="_blank" rel="noopener" class="text-xs text-blue-700 underline">Buka bukti ukuran penuh</a><img src="${t.transferProof}" alt="Bukti transfer top up" class="mt-2 max-h-64 max-w-full rounded border bg-white object-contain"></div>`:'<p class="mt-3 text-xs font-bold text-red-600">Belum ada bukti transfer terlampir. Jangan ACC sebelum bukti dan mutasi rekening diverifikasi.</p>'}</div>`; });
+                pending.forEach(t => { hT += `<div class="border p-4 rounded-xl mb-2 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white shadow-sm"><div class="text-sm"><p class="font-bold">${esc(t.name||'-')} <span class="text-xs font-normal text-gray-500">(${esc(t.email||'-')})</span></p><p class="text-shopee font-black text-lg">${money(t.amount)}</p><p class="text-xs text-gray-400">${new Date(t.timestamp||Date.now()).toLocaleString('id-ID')}</p></div><div class="flex gap-2"><button onclick="approveTopup('${t.id}','${t.email}',${Number(t.amount)||0})" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-xs font-bold">ACC Saldo</button><button onclick="adminRejectTopup('${t.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-xs font-bold">Tolak</button></div></div>`; });
                 hT += `<details class="mt-5 border rounded-xl"><summary class="cursor-pointer p-3 font-bold text-sm text-gray-700">Riwayat Top Up Selesai (10 terakhir)</summary><div class="p-3 pt-0">${done.length?done.map(t=>`<div class="flex justify-between gap-3 py-2 border-t text-xs"><div><p class="font-bold">${esc(t.name||t.email||'-')}</p><p class="text-gray-400">${new Date(t.timestamp||Date.now()).toLocaleString('id-ID')}</p></div><p class="font-black text-green-600">${money(t.amount)}</p></div>`).join(''):'<p class="text-xs text-gray-400 py-3">Belum ada riwayat top up selesai.</p>'}</div></details>`;
                 c_adT.innerHTML = hT;
             }
@@ -3633,7 +3262,7 @@
                 hA += helpBox('Tugas admin di menu ini','Kelola seluruh mobil yang tampil atau pernah diajukan. Admin dapat menambah mobil official, mengedit data, menonaktifkan/mengaktifkan iklan, dan menghapus iklan.',['Tambah official','Edit data','Aktif/nonaktif','Hapus iklan']);
                 hA += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="adminCarsGrid">`;
                 if(!allCars.length) hA += emptyBox('ph-car','Belum ada iklan mobil','Tambahkan mobil official atau tunggu pengajuan dari mitra.',`<button onclick="openCarModal()" class="mt-3 bg-shopee text-white px-4 py-2 rounded-lg text-xs font-bold">Tambah Mobil Official</button>`);
-                allCars.forEach(c=>{const search=`${c.name||''} ${c.ownerPhone||''}`.toLowerCase().replace(/"/g,''); const filterStatus=c.isBooked?'booked':(c.status||'pending'); const statusLabel=c.isBooked?'DISEWA':c.status==='approved'?'AKTIF':c.status==='pending_payment'?'PENDING BAYAR':'PENDING'; const statusClass=c.isBooked?'bg-red-500 text-white':c.status==='approved'?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700'; hA += `<div data-admin-car-card data-status="${esc(filterStatus)}" data-search="${esc(search)}" class="border rounded-xl overflow-hidden bg-white shadow-sm"><div class="h-32 bg-gray-100 relative"><img src="${window.getCarImages(c)[0] || c.img}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 ${statusClass} px-2 py-1 rounded text-[9px] font-black">${statusLabel}</span><span class="absolute bottom-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-[9px] font-bold"><i class="ph-fill ph-camera mr-1"></i>${window.getCarImages(c).length || 1}</span></div><div class="p-3"><p class="font-black text-sm truncate">${esc(c.name||'-')}</p><p class="text-[10px] text-gray-500 truncate">${esc(c.ownerPhone||'official')}</p><div class="flex justify-between items-end mt-2"><div><p class="text-shopee font-black">${money(c.priceDay)}</p><p class="text-[10px] text-gray-400">${esc(c.seat||'-')} kursi • ${esc(c.category||'Mobil')}</p>${window.carRatingStatusHtml(c.id)}</div></div><div class="grid grid-cols-2 gap-1 mt-3 pt-2 border-t"><button onclick="openCarModal('${c.id}')" class="bg-gray-100 py-1.5 rounded text-[10px] font-bold">Edit</button><button onclick="adminToggleCarClickLock('${c.id}')" class="${c.customerClickLocked===true?'bg-green-50 text-green-700':'bg-amber-50 text-amber-700'} py-1.5 rounded text-[10px] font-bold"><i class="ph-fill ${c.customerClickLocked===true?'ph-lock-key-open':'ph-lock-key'} mr-1"></i>${c.customerClickLocked===true?'Buka Kunci':'Kunci Klik'}</button><button onclick="adminToggleCarStatus('${c.id}')" class="${c.status==='approved'?'bg-yellow-50 text-yellow-700':'bg-green-50 text-green-700'} py-1.5 rounded text-[10px] font-bold">${c.status==='approved'?'Nonaktifkan':'Aktifkan'}</button><button onclick="adminDeleteCar('${c.id}')" class="bg-red-50 text-red-600 py-1.5 rounded text-[10px] font-bold">Hapus</button></div></div></div>`;});
+                allCars.forEach(c=>{const search=`${c.name||''} ${c.ownerPhone||''}`.toLowerCase().replace(/"/g,''); const filterStatus=c.isBooked?'booked':(c.status||'pending'); const statusLabel=c.isBooked?'DISEWA':c.status==='approved'?'AKTIF':c.status==='pending_payment'?'PENDING BAYAR':'PENDING'; const statusClass=c.isBooked?'bg-red-500 text-white':c.status==='approved'?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700'; hA += `<div data-admin-car-card data-status="${esc(filterStatus)}" data-search="${esc(search)}" class="border rounded-xl overflow-hidden bg-white shadow-sm"><div class="h-32 bg-gray-100 relative"><img src="${window.getCarImages(c)[0] || c.img}" class="w-full h-full object-cover"><span class="absolute top-2 left-2 ${statusClass} px-2 py-1 rounded text-[9px] font-black">${statusLabel}</span><span class="absolute bottom-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-[9px] font-bold"><i class="ph-fill ph-camera mr-1"></i>${window.getCarImages(c).length || 1}</span></div><div class="p-3"><p class="font-black text-sm truncate">${esc(c.name||'-')}</p><p class="text-[10px] text-gray-500 truncate">${esc(c.ownerPhone||'official')}</p><div class="flex justify-between items-end mt-2"><div><p class="text-shopee font-black">${money(c.priceDay)}</p><p class="text-[10px] text-gray-400">${esc(c.seat||'-')} kursi • ${esc(c.category||'Mobil')}</p></div></div><div class="grid grid-cols-2 gap-1 mt-3 pt-2 border-t"><button onclick="openCarModal('${c.id}')" class="bg-gray-100 py-1.5 rounded text-[10px] font-bold">Edit</button><button onclick="adminToggleCarClickLock('${c.id}')" class="${c.customerClickLocked===true?'bg-green-50 text-green-700':'bg-amber-50 text-amber-700'} py-1.5 rounded text-[10px] font-bold"><i class="ph-fill ${c.customerClickLocked===true?'ph-lock-key-open':'ph-lock-key'} mr-1"></i>${c.customerClickLocked===true?'Buka Kunci':'Kunci Klik'}</button><button onclick="adminToggleCarStatus('${c.id}')" class="${c.status==='approved'?'bg-yellow-50 text-yellow-700':'bg-green-50 text-green-700'} py-1.5 rounded text-[10px] font-bold">${c.status==='approved'?'Nonaktifkan':'Aktifkan'}</button><button onclick="adminDeleteCar('${c.id}')" class="bg-red-50 text-red-600 py-1.5 rounded text-[10px] font-bold">Hapus</button></div></div></div>`;});
                 c_adA.innerHTML = hA + `</div><p id="adminCarNoResult" class="hidden text-center text-xs text-gray-400 py-5">Tidak ada mobil yang cocok dengan filter.</p>`;
             }
 
@@ -4002,16 +3631,13 @@
                 finishUpdate.depositApprovedBy=window.currentUser.email;
             }
             await window.fsUpdateDoc('orders',orderId,finishUpdate);
-            // Sinkronkan status pada cache lokal agar dashboard Admin langsung membaca status completed.
-            window.ordersData = (window.ordersData||[]).map(item => item.id===orderId ? {...item,...finishUpdate} : item);
+            Object.assign(o,finishUpdate);
             if(carId) await window.fsUpdateDoc('cars',carId,{isBooked:false,timestamp:Date.now()});
             window.showToast(o.service==='lepas_kunci'&&finishUpdate.depositStatus==='return_eligible'?'Transaksi selesai. Pelanggan kini dapat mengajukan transfer pengembalian jaminan.':'Transaksi selesai. Pencairan dana Mitra sekarang dapat dilakukan.');
-            window.loadAdminData();
+            setTimeout(()=>window.loadAdminData(),100);
         };
 
-        window.updateOrderStatus = async function(id, st, carId=null) {
-            const checkOrder = window.ordersData.find(x=>x.id===id);
-            if(st==='paid' && checkOrder?.payMethod==='bank' && !checkOrder?.paymentProof) return window.showToast('Belum ada bukti transfer pelanggan. Minta pelanggan mengunggah bukti sebelum verifikasi.',false); 
+        window.updateOrderStatus = async function(id, st, carId=null) { 
             await window.fsUpdateDoc('orders', id, { status: st }); 
             if(st === 'completed' && carId) {
                 // Selesai sewa, kembalikan ke garasi & posisikan teratas
@@ -4243,11 +3869,6 @@
                     <div class="w-1/2"><label class="block text-xs font-semibold mb-1">Harga 24 Jam (Rp)</label><input type="number" id="ecPrice" value="${car ? car.priceDay : ''}" class="w-full border p-2 text-sm rounded"></div>
                     <div class="w-1/2"><label class="block text-xs font-semibold mb-1">Kursi</label><input type="number" id="ecSeat" value="${car ? car.seat : ''}" class="w-full border p-2 text-sm rounded"></div>
                   </div>
-                  <div class="mb-3 p-3 border rounded-xl bg-amber-50">
-                    <label class="block text-xs font-black mb-1 text-amber-900">Uang Jaminan Lepas Kunci (Rp)</label>
-                    <input type="number" min="0" step="10000" id="ecSecurityDepositAmount" value="${car ? Number(car.securityDepositAmount ?? 2000000) : 2000000}" class="w-full border border-amber-300 p-2 text-sm rounded">
-                    <p class="text-[10px] text-amber-800 mt-1">Mitra dapat mengatur nominal jaminan untuk iklannya. Wajib lebih dari Rp0 jika layanan Lepas Kunci aktif.</p>
-                  </div>
                   <div class="mb-3 p-3 border rounded-xl bg-orange-50/50">
                     <label class="block text-xs font-black mb-2">Layanan Durasi yang Aktif</label>
                     <div class="grid grid-cols-3 gap-2 text-[11px]">
@@ -4291,7 +3912,6 @@
                 allowHourly: !!document.getElementById('ecAllowHourly')?.checked,
                 allowMonthly: !!document.getElementById('ecAllowMonthly')?.checked,
                 monthlyPrice: (parseInt(document.getElementById('ecMonthlyPrice')?.value || '0') || Math.ceil((parseInt(document.getElementById('ecPrice')?.value || '0') || 0) * 30 * 0.9)),
-                securityDepositAmount: Math.max(0, parseInt(document.getElementById('ecSecurityDepositAmount')?.value || '2000000') || 0),
                 ownerPhone: document.getElementById('ecOwner')?.value || 'official'
             };
             const imgFiles = window.collectCarPhotoSlots('ecImgInput');
@@ -4300,8 +3920,6 @@
                 return window.showToast("Lengkapi nama, harga, dan jumlah kursi.", false);
             if(!data.allow24h && !data.allow12h && !data.allowHourly && !data.allowMonthly)
                 return window.showToast("Aktifkan minimal 1 jenis durasi sewa.", false);
-            if(data.allowSelfDrive !== false && data.securityDepositAmount <= 0)
-                return window.showToast("Uang jaminan harus lebih dari Rp0 jika layanan Lepas Kunci aktif.", false);
             if(imgFiles.length > 5)
                 return window.showToast("Maksimal 5 foto per iklan!", false);
 
