@@ -44,6 +44,7 @@
                 <button type="button" onclick="openRentalBenefits()" class="font-semibold hover:text-orange-100 hover:underline transition cursor-pointer" title="Lihat manfaat OtoLink untuk mitra dan penyewa">Mulai Sewakan Mobil <i class="ph ph-arrow-up-right inline-block ml-1"></i></button>
                 <div class="flex gap-4 items-center">
                     <a href="https://manajemenportal-maker.github.io/otolinkcare/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-100 hover:underline transition flex items-center gap-1 font-semibold" title="Buka pusat bantuan OtoLink"><i class="ph ph-question-circle text-sm"></i><span>Bantuan</span></a>
+                    <button id="installAppBtn" type="button" onclick="installOtoLinkApp()" class="hidden hover:text-orange-100 hover:underline transition flex items-center gap-1 font-semibold" title="Pasang OtoLink di perangkat"><i class="ph ph-download-simple text-sm"></i><span>Pasang Aplikasi</span></button>
                     <button onclick="openNotificationSettings()" class="hover:text-white transition flex items-center gap-1" title="Pengaturan bunyi notifikasi"><i class="ph ph-bell-ringing"></i> <span id="notificationHeaderLabel">Notifikasi: ON</span></button>
                     <div id="authMenuTop" class="font-medium cursor-pointer hover:underline" onclick="openLoginModal()">Masuk | Daftar</div>
                 </div>
@@ -152,7 +153,7 @@
                 </div>
             </div>
             <div class="text-center text-xs text-gray-400 mt-10 pt-4 border-t max-w-5xl mx-auto">
-                &copy; 2026 PT OtoLink Nusantara. All rights reserved.
+                &copy; 2026 PT Kalimaja Surya Alam. All rights reserved.
             </div>
         </footer>
     </div>
@@ -3965,6 +3966,62 @@
                 window.showToast("Gagal menyimpan: "+(err?.message || ''), false);
             }
         };
+
+        // PWA: tampilkan tombol pemasangan hanya bila aplikasi belum terpasang.
+        let deferredOtoLinkInstallPrompt = null;
+        function isOtoLinkInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches ||
+                   window.matchMedia('(display-mode: fullscreen)').matches ||
+                   window.navigator.standalone === true;
+        }
+        function setOtoLinkInstallButton(show) {
+            const btn = document.getElementById('installAppBtn');
+            if (!btn) return;
+            btn.classList.toggle('hidden', !show || isOtoLinkInstalled());
+            btn.classList.toggle('flex', !!show && !isOtoLinkInstalled());
+        }
+        // Manifest dibuat di halaman agar tetap satu file HTML.
+        try {
+            const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#ee4d2d"/><text x="256" y="330" text-anchor="middle" font-size="260" fill="white" font-family="Arial">O</text></svg>`;
+            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+            const appStartUrl = window.location.origin + window.location.pathname;
+            const appScope = appStartUrl.slice(0, appStartUrl.lastIndexOf('/') + 1);
+            const manifest = {name:'OtoLink',short_name:'OtoLink',start_url:appStartUrl,scope:appScope,display:'standalone',background_color:'#f5f5f5',theme_color:'#ee4d2d',icons:[{src:iconUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};
+            const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest'; manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        } catch (e) { console.warn('Manifest OtoLink tidak dapat dibuat:', e); }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredOtoLinkInstallPrompt = event;
+            setOtoLinkInstallButton(true);
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredOtoLinkInstallPrompt = null;
+            setOtoLinkInstallButton(false);
+            window.showToast?.('OtoLink berhasil dipasang di perangkat.');
+        });
+        window.installOtoLinkApp = async function () {
+            if (isOtoLinkInstalled()) { setOtoLinkInstallButton(false); return; }
+            if (deferredOtoLinkInstallPrompt) {
+                deferredOtoLinkInstallPrompt.prompt();
+                const choice = await deferredOtoLinkInstallPrompt.userChoice;
+                deferredOtoLinkInstallPrompt = null;
+                if (choice?.outcome === 'accepted') setOtoLinkInstallButton(false);
+                return;
+            }
+            const ua = navigator.userAgent || '';
+            if (/iphone|ipad|ipod/i.test(ua)) {
+                alert('Untuk memasang OtoLink di iPhone/iPad: tekan tombol Bagikan di Safari, lalu pilih “Add to Home Screen / Tambahkan ke Layar Utama”.');
+            } else {
+                alert('Jika pilihan pemasangan belum muncul, buka OtoLink melalui Chrome atau Edge pada alamat HTTPS, lalu gunakan menu browser “Install app / Pasang aplikasi” atau “Tambahkan ke layar utama”.');
+            }
+        };
+        if (isOtoLinkInstalled()) setOtoLinkInstallButton(false);
+        else setOtoLinkInstallButton(false); // menunggu browser memastikan dukungan pemasangan
+        window.matchMedia('(display-mode: standalone)').addEventListener?.('change', () => setOtoLinkInstallButton(false));
 
         document.addEventListener('keydown', e => { if(e.key === 'Escape') window.closeAllModals?.(); });
 
