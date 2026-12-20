@@ -2153,7 +2153,7 @@
             <div class="bg-white p-4 md:p-6 rounded-b-xl shadow-md border-x border-b mb-6 flex flex-wrap gap-4 items-center justify-between">
                 <div class="flex items-center gap-3 bg-green-50 px-4 py-2 rounded-lg border border-green-100"><i class="ph-fill ph-wallet text-3xl text-yellow-500 drop-shadow-sm"></i><div><p class="text-[10px] uppercase font-bold text-green-800">Saldo Tersedia</p><p class="text-xl font-black text-green-700">${formatRp(wdSummary.available)}</p><p class="text-[10px] text-yellow-700">Menunggu proses: ${formatRp(wdSummary.pending)}</p><p class="text-[10px] text-gray-500">Saldo buku: ${formatRp(wdSummary.balance)}</p></div></div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="openMitraProfile()" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded font-bold shadow-sm text-sm flex items-center gap-1"><i class="ph-fill ph-identification-card"></i> Profil & Verifikasi</button>
+                    ${window.getMitraProfileStatus(window.currentUser).status==='verified' ? `<span class="bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded font-bold text-sm inline-flex items-center gap-1"><i class="ph-fill ph-seal-check"></i> Mitra Terverifikasi</span>` : `<button onclick="openMitraProfile()" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded font-bold shadow-sm text-sm flex items-center gap-1"><i class="ph-fill ph-identification-card"></i> Profil & Verifikasi</button>`}
                     <button onclick="openRekeningSetting()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded font-bold shadow-sm text-sm border flex items-center gap-1"><i class="ph-fill ph-bank"></i> Rekening</button>
                     <button onclick="openWithdrawModal()" class="bg-shopee hover:bg-shopeeHover text-white px-4 py-2 rounded font-bold shadow-sm text-sm">Tarik Dana</button>
                     <button onclick="renderMitraChatRoom()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-bold shadow-sm text-sm relative">Chat Admin ${badgeHtml}</button>
@@ -2169,7 +2169,7 @@
                             <div class="w-11 h-11 rounded-xl ${ps.status==='verified'?'bg-green-100 text-green-700':ps.status==='rejected'?'bg-red-100 text-red-700':'bg-yellow-100 text-yellow-700'} flex items-center justify-center shrink-0"><i class="ph-fill ph-identification-card text-2xl"></i></div>
                             <div><div class="flex flex-wrap items-center gap-2"><h3 class="font-black text-gray-800">Kelengkapan Mitra</h3>${window.partnerVerificationBadge(ps.status)}</div><p class="text-xs text-gray-500 mt-1">${statusText}</p><div class="mt-2 w-full md:w-72 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-green-500" style="width:${ps.percent}%"></div></div><p class="text-[10px] text-gray-400 mt-1">${ps.percent}% lengkap</p></div>
                         </div>
-                        <button onclick="openMitraProfile()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">${ps.status==='verified'?'Lihat / Perbarui Profil':'Lengkapi Sekarang'}</button>
+                        ${ps.status==='verified' ? `<span class="text-green-700 bg-green-50 border border-green-200 px-4 py-2 rounded-lg text-sm font-bold inline-flex items-center gap-2"><i class="ph-fill ph-check-circle"></i> Tidak perlu verifikasi ulang</span>` : `<button onclick="openMitraProfile()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">${ps.status==='pending'?'Lihat Status Verifikasi':'Lengkapi Sekarang'}</button>`}
                     </div>
                 </div>`;
             })()}
@@ -2177,7 +2177,10 @@
             <div class="bg-white rounded-xl shadow-sm border p-4 md:p-6 mb-6">
                 <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2 border-l-4 border-shopee pl-2"><i class="ph-fill ph-upload-simple text-shopee"></i> Upload Iklan Mobil</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="addCarName" placeholder="Nama Mobil (Cth: Avanza 2022)" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
+                    <input type="text" id="addCarName" placeholder="Nama Mobil (Cth: Avanza Veloz)" aria-label="Nama mobil" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
+                    <input type="text" id="addCarBrand" placeholder="Merk (Cth: Toyota, Honda, Suzuki)" aria-label="Merk mobil" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
+                    <input type="text" id="addCarType" placeholder="Type / Varian (Cth: 1.5 G CVT)" aria-label="Tipe mobil" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
+                    <input type="number" id="addCarYear" min="1980" max="2099" placeholder="Tahun Kendaraan (Cth: 2022)" aria-label="Tahun kendaraan" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
                     <select id="addCarCat" class="border p-2.5 rounded text-sm outline-none focus:border-shopee">
                         <option value="Keluarga">Mobil Keluarga</option><option value="SUV">SUV</option>
                     </select>
@@ -2341,6 +2344,9 @@
                 if(!isFirebaseActive) throw new Error('Koneksi database Firebase belum aktif.');
 
                 const name = (document.getElementById('addCarName')?.value || '').trim();
+                const brand = (document.getElementById('addCarBrand')?.value || '').trim();
+                const type = (document.getElementById('addCarType')?.value || '').trim();
+                const year = parseInt(document.getElementById('addCarYear')?.value || '0') || 0;
                 const cat = document.getElementById('addCarCat')?.value || 'Mobil Keluarga';
                 const price = parseInt(document.getElementById('addCarPrice')?.value || '0');
                 const seat = parseInt(document.getElementById('addCarSeat')?.value || '0');
@@ -2357,7 +2363,8 @@
                 const driverOutsidePrice = Math.max(0, parseInt(document.getElementById('addDriverOutsidePrice')?.value || '0'));
                 const imgFiles = window.collectCarPhotoSlots('addCarImg');
 
-                if(!name || !price || !seat) throw new Error('Nama mobil, harga, dan jumlah kursi wajib diisi.');
+                if(!name || !brand || !type || !year || !price || !seat) throw new Error('Nama mobil, merk, type, tahun, harga, dan jumlah kursi wajib diisi.');
+                if(year < 1980 || year > new Date().getFullYear() + 1) throw new Error('Tahun kendaraan tidak valid.');
                 if(!imgFiles.length) throw new Error('Pilih minimal 1 foto unit.');
                 if(imgFiles.length > 5) throw new Error('Maksimal 5 foto per iklan.');
                 if(!allow24h && !allow12h && !allowHourly && !allowMonthly) throw new Error('Aktifkan minimal 1 jenis durasi sewa.');
@@ -2371,7 +2378,7 @@
                 const myCars = window.carsData.filter(c => c.ownerPhone === window.currentUser.email && c.status !== 'deleted');
                 const isPaidAd = myCars.length >= 1;
                 const carData = {
-                    name, category:cat, priceDay:price, seat,
+                    name, brand, type, year, category:cat, priceDay:price, seat,
                     allow24h, allow12h, allowHourly, allowMonthly, monthlyPrice,
                     allowSelfDrive, allowDriverCity, allowDriverOutside,
                     driverCityPrice, driverOutsidePrice,
@@ -3865,6 +3872,11 @@
                   <input type="hidden" id="ecId" value="${car ? car.id : ''}">
                   <input type="hidden" id="ecOwner" value="${car ? car.ownerPhone : 'official'}">
                   <div class="mb-3"><label class="block text-xs font-semibold mb-1">Nama Mobil</label><input type="text" id="ecName" value="${car ? car.name : ''}" class="w-full border p-2 text-sm rounded"></div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div><label class="block text-xs font-semibold mb-1">Merk Mobil</label><input type="text" id="ecBrand" value="${car ? (car.brand || '') : ''}" placeholder="Contoh: Toyota" class="w-full border p-2 text-sm rounded"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Type / Varian</label><input type="text" id="ecType" value="${car ? (car.type || '') : ''}" placeholder="Contoh: 1.5 G CVT" class="w-full border p-2 text-sm rounded"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Tahun Kendaraan</label><input type="number" min="1980" max="2099" id="ecYear" value="${car ? (car.year || '') : ''}" placeholder="Contoh: 2022" class="w-full border p-2 text-sm rounded"></div>
+                  </div>
                   <div class="mb-3"><label class="block text-xs font-semibold mb-1">Kategori</label><select id="ecCategory" class="w-full border p-2 text-sm rounded"><option value="Keluarga" ${car && car.category === 'Keluarga' ? 'selected' : ''}>Keluarga</option><option value="SUV" ${car && car.category === 'SUV' ? 'selected' : ''}>SUV</option></select></div>
                   <div class="flex gap-3 mb-3">
                     <div class="w-1/2"><label class="block text-xs font-semibold mb-1">Harga 24 Jam (Rp)</label><input type="number" id="ecPrice" value="${car ? car.priceDay : ''}" class="w-full border p-2 text-sm rounded"></div>
@@ -3905,6 +3917,9 @@
             const id = document.getElementById('ecId')?.value || '';
             const data = {
                 name: (document.getElementById('ecName')?.value || '').trim(),
+                brand: (document.getElementById('ecBrand')?.value || '').trim(),
+                type: (document.getElementById('ecType')?.value || '').trim(),
+                year: parseInt(document.getElementById('ecYear')?.value || '0') || 0,
                 category: document.getElementById('ecCategory')?.value || '',
                 priceDay: parseInt(document.getElementById('ecPrice')?.value || '0') || 0,
                 seat: parseInt(document.getElementById('ecSeat')?.value || '0') || 0,
@@ -3917,8 +3932,10 @@
             };
             const imgFiles = window.collectCarPhotoSlots('ecImgInput');
 
-            if(!data.name || !data.priceDay || !data.seat)
-                return window.showToast("Lengkapi nama, harga, dan jumlah kursi.", false);
+            if(!data.name || !data.brand || !data.type || !data.year || !data.priceDay || !data.seat)
+                return window.showToast("Lengkapi nama mobil, merk, type, tahun, harga, dan jumlah kursi.", false);
+            if(data.year < 1980 || data.year > new Date().getFullYear() + 1)
+                return window.showToast("Tahun kendaraan tidak valid.", false);
             if(!data.allow24h && !data.allow12h && !data.allowHourly && !data.allowMonthly)
                 return window.showToast("Aktifkan minimal 1 jenis durasi sewa.", false);
             if(imgFiles.length > 5)
