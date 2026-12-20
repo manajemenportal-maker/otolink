@@ -2161,7 +2161,10 @@
             <div class="bg-white rounded-xl shadow-sm border p-4 md:p-6 mb-6">
                 <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2 border-l-4 border-shopee pl-2"><i class="ph-fill ph-upload-simple text-shopee"></i> Upload Iklan Mobil</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="addCarName" placeholder="Nama Mobil (Cth: Avanza 2022)" class="border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee">
+                    <div><label for="addCarName" class="block text-xs font-bold text-gray-600 mb-1">Nama Mobil *</label><input type="text" id="addCarName" required placeholder="Contoh: Avanza Veloz" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
+                    <div><label for="addCarBrand" class="block text-xs font-bold text-gray-600 mb-1">Merk Mobil *</label><input type="text" id="addCarBrand" required placeholder="Contoh: Toyota, Suzuki, Honda" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
+                    <div><label for="addCarModel" class="block text-xs font-bold text-gray-600 mb-1">Tipe / Model *</label><input type="text" id="addCarModel" required placeholder="Contoh: 1.5 G CVT, GX, RS" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
+                    <div><label for="addCarYear" class="block text-xs font-bold text-gray-600 mb-1">Tahun Kendaraan *</label><input type="number" id="addCarYear" required min="1980" max="2099" inputmode="numeric" placeholder="Contoh: 2022" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
                     <select id="addCarCat" class="border p-2.5 rounded text-sm outline-none focus:border-shopee">
                         <option value="Keluarga">Mobil Keluarga</option><option value="SUV">SUV</option>
                     </select>
@@ -2307,6 +2310,9 @@
                 if(!isFirebaseActive) throw new Error('Koneksi database Firebase belum aktif.');
 
                 const name = (document.getElementById('addCarName')?.value || '').trim();
+                const brand = (document.getElementById('addCarBrand')?.value || '').trim();
+                const model = (document.getElementById('addCarModel')?.value || '').trim();
+                const year = parseInt(document.getElementById('addCarYear')?.value || '0', 10);
                 const cat = document.getElementById('addCarCat')?.value || 'Mobil Keluarga';
                 const price = parseInt(document.getElementById('addCarPrice')?.value || '0');
                 const seat = parseInt(document.getElementById('addCarSeat')?.value || '0');
@@ -2323,7 +2329,8 @@
                 const driverOutsidePrice = Math.max(0, parseInt(document.getElementById('addDriverOutsidePrice')?.value || '0'));
                 const imgFiles = window.collectCarPhotoSlots('addCarImg');
 
-                if(!name || !price || !seat) throw new Error('Nama mobil, harga, dan jumlah kursi wajib diisi.');
+                if(!name || !brand || !model || !year || !price || !seat) throw new Error('Nama mobil, merk, tipe/model, tahun, harga, dan jumlah kursi wajib diisi.');
+                if(year < 1980 || year > new Date().getFullYear() + 1) throw new Error('Tahun kendaraan tidak valid.');
                 if(!imgFiles.length) throw new Error('Pilih minimal 1 foto unit.');
                 if(imgFiles.length > 5) throw new Error('Maksimal 5 foto per iklan.');
                 if(!allow24h && !allow12h && !allowHourly && !allowMonthly) throw new Error('Aktifkan minimal 1 jenis durasi sewa.');
@@ -2337,7 +2344,7 @@
                 const myCars = window.carsData.filter(c => c.ownerPhone === window.currentUser.email && c.status !== 'deleted');
                 const isPaidAd = myCars.length >= 1;
                 const carData = {
-                    name, category:cat, priceDay:price, seat,
+                    name, brand, model, year, category:cat, priceDay:price, seat,
                     allow24h, allow12h, allowHourly, allowMonthly, monthlyPrice,
                     allowSelfDrive, allowDriverCity, allowDriverOutside,
                     driverCityPrice, driverOutsidePrice,
