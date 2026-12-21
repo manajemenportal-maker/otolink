@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>OtoLink - Sewa Mobil Mudah & Cepat</title>
+    <meta name="theme-color" content="#ee4d2d">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./otolink-icon.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -42,7 +45,9 @@
         <div class="container mx-auto px-4 max-w-5xl">
             <div class="flex justify-between items-center py-2 text-[10px] md:text-xs opacity-90 border-b border-white/20">
                 <button type="button" onclick="openRentalBenefits()" class="font-semibold hover:text-orange-100 hover:underline transition cursor-pointer" title="Lihat manfaat OtoLink untuk mitra dan penyewa">Mulai Sewakan Mobil <i class="ph ph-arrow-up-right inline-block ml-1"></i></button>
-                <div class="flex gap-4">
+                <div class="flex items-center gap-3 md:gap-4">
+                    <button type="button" onclick="window.open('https://manajemenportal-maker.github.io/otolinkcare/','_blank','noopener,noreferrer')" class="hover:text-white transition flex items-center gap-1" title="Pusat bantuan OtoLink"><i class="ph-fill ph-headset"></i><span>Bantuan</span></button>
+                    <button type="button" id="installAppButton" onclick="installOtoLinkApp()" class="inline-flex hover:text-white transition items-center gap-1" title="Pasang aplikasi OtoLink"><i class="ph-fill ph-download-simple"></i><span>Pasang Aplikasi</span></button>
                     <button onclick="openNotificationSettings()" class="hover:text-white transition flex items-center gap-1" title="Pengaturan bunyi notifikasi"><i class="ph ph-bell-ringing"></i> <span id="notificationHeaderLabel">Notifikasi: ON</span></button>
                     <div id="authMenuTop" class="font-medium cursor-pointer hover:underline" onclick="openLoginModal()">Masuk | Daftar</div>
                 </div>
@@ -103,6 +108,10 @@
                 <button onclick="filterCars('Keluarga')" class="flex flex-col items-center gap-1.5 flex-shrink-0 group cat-btn" id="cat-Keluarga">
                     <div class="w-14 h-14 rounded-2xl bg-gray-50 text-gray-600 flex items-center justify-center text-3xl hover-trigger transition shadow-sm border border-gray-100 cat-icon"><i class="ph-fill ph-users-three"></i></div>
                     <span class="text-xs font-medium text-gray-500 cat-text">Keluarga</span>
+                </button>
+                <button onclick="filterCars('Premium')" class="flex flex-col items-center gap-1.5 flex-shrink-0 group cat-btn" id="cat-Premium">
+                    <div class="w-14 h-14 rounded-2xl bg-gray-50 text-amber-600 flex items-center justify-center text-3xl hover-trigger transition shadow-sm border border-gray-100 cat-icon"><i class="ph-fill ph-crown"></i></div>
+                    <span class="text-xs font-medium text-gray-500 cat-text">Premium</span>
                 </button>
             </div>
         </section>
@@ -206,6 +215,36 @@
         }
 
         // Global State + Session Login
+        // Tombol pemasangan tampil sebagai fallback; prompt native dipakai bila browser menyediakannya.
+        let deferredOtoLinkInstallPrompt = null;
+        window.installOtoLinkApp = async function(){
+            if(deferredOtoLinkInstallPrompt){
+                deferredOtoLinkInstallPrompt.prompt();
+                const choice=await deferredOtoLinkInstallPrompt.userChoice;
+                deferredOtoLinkInstallPrompt=null;
+                const btn=document.getElementById('installAppButton');
+                if(btn){btn.classList.add('hidden');btn.classList.remove('inline-flex');}
+                if(choice?.outcome==='accepted') window.showToast('OtoLink sedang dipasang.');
+            } else {
+                window.showToast('Buka menu browser lalu pilih “Install app” atau “Tambahkan ke layar utama”.',false);
+            }
+        };
+        window.addEventListener('beforeinstallprompt',event=>{
+            event.preventDefault(); deferredOtoLinkInstallPrompt=event;
+            const btn=document.getElementById('installAppButton');
+            if(btn){btn.classList.remove('hidden');btn.classList.add('inline-flex');}
+        });
+        window.addEventListener('appinstalled',()=>{
+            deferredOtoLinkInstallPrompt=null;
+            const btn=document.getElementById('installAppButton');
+            if(btn){btn.classList.add('hidden');btn.classList.remove('inline-flex');}
+        });
+        const otolinkIsInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+        const otolinkInstallBtn = document.getElementById('installAppButton');
+        if(otolinkIsInstalled() && otolinkInstallBtn) otolinkInstallBtn.classList.add('hidden');
+        if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+            window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker belum aktif:',err)));
+        }
         window.currentUser = null;
         try {
             const savedSession = localStorage.getItem('otolinkSession');
@@ -877,6 +916,7 @@
                         </div>
 
                         <button id="authSubmitBtn" onclick="submitAuthForm()" class="w-full bg-shopee hover:bg-shopeeHover text-white font-bold py-2.5 rounded shadow transition flex justify-center items-center gap-2"></button>
+                        <div id="forgotPasswordWrap" class="text-right mt-3"><button type="button" onclick="requestPasswordRecovery()" class="text-xs font-bold text-shopee hover:underline">Lupa password?</button></div>
                         <p id="authHelperText" class="text-center text-[11px] text-gray-400 mt-4"></p>
                     </div>
                 </div>
@@ -893,6 +933,7 @@
             document.getElementById('registerNameWrap').classList.toggle('hidden', isLogin);
             document.getElementById('registerRoleWrap').classList.toggle('hidden', isLogin);
             document.getElementById('registerConfirmWrap').classList.toggle('hidden', isLogin);
+            document.getElementById('forgotPasswordWrap')?.classList.toggle('hidden', !isLogin);
 
             document.getElementById('authModalTitle').innerText = isLogin ? 'Masuk ke OtoLink' : 'Buat Akun OtoLink';
             document.getElementById('authSubmitBtn').innerHTML = isLogin
@@ -906,6 +947,15 @@
             const inactive = 'text-gray-500 hover:text-gray-700';
             document.getElementById('tabLogin').className = `py-2 rounded-md text-sm font-bold transition ${isLogin ? active : inactive}`;
             document.getElementById('tabRegister').className = `py-2 rounded-md text-sm font-bold transition ${!isLogin ? active : inactive}`;
+        };
+
+        window.requestPasswordRecovery = async function(){
+            const email=(document.getElementById('authEmail')?.value||'').trim().toLowerCase();
+            if(!email || !email.includes('@')) return window.showToast('Masukkan email akun yang terdaftar terlebih dahulu.',false);
+            const account=window.usersData.find(u=>String(u.email||'').toLowerCase()===email && !u.isDeleted && u.accountStatus!=='deleted');
+            if(!account) return window.showToast('Email tidak ditemukan. Periksa kembali atau hubungi Bantuan OtoLink.',false);
+            const msg=`Halo Admin OtoLink, saya ingin meminta bantuan pemulihan akses akun. Email terdaftar: ${email}. Mohon verifikasi identitas saya sebelum proses pemulihan. Terima kasih.`;
+            window.open('https://wa.me/6287811559627?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
         };
 
         window.submitAuthForm = function() {
@@ -1135,7 +1185,7 @@
         };
         window.filterCars = function(cat) {
             window.currentPage = 1;
-            const validCategories = ['', 'Terlaris', 'Promo', 'SUV', 'Keluarga'];
+            const validCategories = ['', 'Terlaris', 'Promo', 'SUV', 'Keluarga', 'Premium'];
             if(validCategories.includes(cat)) {
                 window.currentCategory = cat;
                 if(cat !== '') {
@@ -2167,9 +2217,7 @@
                     <div><label for="addCarBrand" class="block text-xs font-bold text-gray-600 mb-1">Merk Mobil *</label><input type="text" id="addCarBrand" required placeholder="Contoh: Toyota, Suzuki, Honda" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
                     <div><label for="addCarModel" class="block text-xs font-bold text-gray-600 mb-1">Tipe / Model *</label><input type="text" id="addCarModel" required placeholder="Contoh: 1.5 G CVT, GX, RS" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
                     <div><label for="addCarYear" class="block text-xs font-bold text-gray-600 mb-1">Tahun Kendaraan *</label><input type="number" id="addCarYear" required min="1980" max="2099" inputmode="numeric" placeholder="Contoh: 2022" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee focus:ring-1 focus:ring-shopee"></div>
-                    <select id="addCarCat" class="border p-2.5 rounded text-sm outline-none focus:border-shopee">
-                        <option value="Keluarga">Mobil Keluarga</option><option value="SUV">SUV</option>
-                    </select>
+                    <div class="md:col-span-2"><label for="addCarCat" class="block text-xs font-bold text-gray-600 mb-1">Kategori Kendaraan *</label><select id="addCarCat" onchange="window.updatePremiumVehicleFields()" class="w-full border p-2.5 rounded text-sm outline-none focus:border-shopee"><option value="Keluarga">Mobil Keluarga</option><option value="SUV">SUV</option><option value="Premium">Premium — Kendaraan Kelas Atas</option></select><p id="premiumVehicleHint" class="hidden text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2">Kategori Premium hanya menerima merk dan model dalam daftar kendaraan premium OtoLink. LCGC dan mobil standar tidak tersedia pada pilihan ini.</p></div>
                     <input type="number" id="addCarPrice" placeholder="Harga Sewa / Hari (Rp)" class="border p-2.5 rounded text-sm outline-none focus:border-shopee">
                     <input type="number" id="addCarSeat" placeholder="Jumlah Kursi (Cth: 7)" class="border p-2.5 rounded text-sm outline-none focus:border-shopee">
                 </div>
@@ -2295,6 +2343,39 @@
             }
         };
 
+        // Daftar whitelist kategori Premium OtoLink: pilihan merk dan model dikendalikan sistem.
+        window.OTO_PREMIUM_VEHICLES = {
+            'Mercedes-Benz':['C-Class','E-Class','S-Class','GLC','GLE','GLS','V-Class'],
+            'BMW':['Seri 3','Seri 5','Seri 7','X3','X5','X7'],
+            'Audi':['A4','A6','A8','Q5','Q7','Q8'],
+            'Lexus':['ES','NX','RX','LS','LM','LX'],
+            'Volvo':['S90','XC60','XC90'],
+            'Porsche':['Macan','Cayenne','Panamera','Taycan'],
+            'Land Rover':['Defender','Discovery','Range Rover Evoque','Range Rover Sport','Range Rover'],
+            'Jaguar':['F-Pace','F-Type'],
+            'Toyota':['Alphard','Vellfire','Land Cruiser'],
+            'Hyundai':['Palisade','IONIQ 5 N'],
+            'Genesis':['G80','GV70','GV80'],
+            'MINI':['Countryman','Clubman','Cooper S']
+        };
+        window.updatePremiumVehicleFields = function(){
+            const cat=document.getElementById('addCarCat');
+            const premium=cat?.value==='Premium';
+            const hint=document.getElementById('premiumVehicleHint'); if(hint) hint.classList.toggle('hidden',!premium);
+            const brandOld=document.getElementById('addCarBrand'), modelOld=document.getElementById('addCarModel');
+            if(!brandOld||!modelOld) return;
+            if(premium){
+                if(brandOld.tagName!=='SELECT'){
+                    const b=document.createElement('select'); b.id='addCarBrand'; b.required=true; b.className=brandOld.className; b.innerHTML='<option value="">Pilih merk premium</option>'+Object.keys(window.OTO_PREMIUM_VEHICLES).map(x=>`<option value="${x}">${x}</option>`).join(''); brandOld.replaceWith(b);
+                    const m=document.createElement('select'); m.id='addCarModel'; m.required=true; m.className=modelOld.className; m.innerHTML='<option value="">Pilih merk terlebih dahulu</option>'; modelOld.replaceWith(m);
+                    b.addEventListener('change',()=>{const models=window.OTO_PREMIUM_VEHICLES[b.value]||[];m.innerHTML='<option value="">Pilih tipe / model</option>'+models.map(x=>`<option value="${x}">${x}</option>`).join('');});
+                }
+            } else if(brandOld.tagName==='SELECT'){
+                const b=document.createElement('input'); b.type='text'; b.id='addCarBrand'; b.required=true; b.placeholder='Contoh: Toyota, Suzuki, Honda'; b.className=brandOld.className; brandOld.replaceWith(b);
+                const m=document.createElement('input'); m.type='text'; m.id='addCarModel'; m.required=true; m.placeholder='Contoh: 1.5 G CVT, GX, RS'; m.className=modelOld.className; modelOld.replaceWith(m);
+            }
+        };
+
         window.setPartnerAdProgress = function(text, busy=true) {
             const box = document.getElementById('partnerAddCarProgress');
             const btn = document.getElementById('btnPartnerAddCar');
@@ -2332,6 +2413,7 @@
                 const imgFiles = window.collectCarPhotoSlots('addCarImg');
 
                 if(!name || !brand || !model || !year || !price || !seat) throw new Error('Nama mobil, merk, tipe/model, tahun, harga, dan jumlah kursi wajib diisi.');
+                if(cat==='Premium' && !(window.OTO_PREMIUM_VEHICLES[brand]||[]).includes(model)) throw new Error('Kategori Premium hanya dapat menggunakan merk dan model yang tersedia pada daftar resmi Premium OtoLink.');
                 if(year < 1980 || year > new Date().getFullYear() + 1) throw new Error('Tahun kendaraan tidak valid.');
                 if(!imgFiles.length) throw new Error('Pilih minimal 1 foto unit.');
                 if(imgFiles.length > 5) throw new Error('Maksimal 5 foto per iklan.');
@@ -3816,7 +3898,7 @@
                   <input type="hidden" id="ecId" value="${car ? car.id : ''}">
                   <input type="hidden" id="ecOwner" value="${car ? car.ownerPhone : 'official'}">
                   <div class="mb-3"><label class="block text-xs font-semibold mb-1">Nama Mobil</label><input type="text" id="ecName" value="${car ? car.name : ''}" class="w-full border p-2 text-sm rounded"></div>
-                  <div class="mb-3"><label class="block text-xs font-semibold mb-1">Kategori</label><select id="ecCategory" class="w-full border p-2 text-sm rounded"><option value="Keluarga" ${car && car.category === 'Keluarga' ? 'selected' : ''}>Keluarga</option><option value="SUV" ${car && car.category === 'SUV' ? 'selected' : ''}>SUV</option></select></div>
+                  <div class="mb-3"><label class="block text-xs font-semibold mb-1">Kategori</label><select id="ecCategory" class="w-full border p-2 text-sm rounded"><option value="Keluarga" ${car && car.category === 'Keluarga' ? 'selected' : ''}>Keluarga</option><option value="SUV" ${car && car.category === 'SUV' ? 'selected' : ''}>SUV</option><option value="Premium" ${car && car.category === 'Premium' ? 'selected' : ''}>Premium</option></select></div>
                   <div class="flex gap-3 mb-3">
                     <div class="w-1/2"><label class="block text-xs font-semibold mb-1">Harga 24 Jam (Rp)</label><input type="number" id="ecPrice" value="${car ? car.priceDay : ''}" class="w-full border p-2 text-sm rounded"></div>
                     <div class="w-1/2"><label class="block text-xs font-semibold mb-1">Kursi</label><input type="number" id="ecSeat" value="${car ? car.seat : ''}" class="w-full border p-2 text-sm rounded"></div>
@@ -3870,6 +3952,11 @@
 
             if(!data.name || !data.priceDay || !data.seat)
                 return window.showToast("Lengkapi nama, harga, dan jumlah kursi.", false);
+            if(data.category==='Premium'){
+                const premiumCar=id?window.carsData.find(c=>c.id===id):null;
+                if(!premiumCar || !(window.OTO_PREMIUM_VEHICLES[premiumCar.brand]||[]).includes(premiumCar.model))
+                    return window.showToast('Iklan tidak dapat dijadikan Premium: merk dan model harus sesuai daftar Premium OtoLink.', false);
+            }
             if(!data.allow24h && !data.allow12h && !data.allowHourly && !data.allowMonthly)
                 return window.showToast("Aktifkan minimal 1 jenis durasi sewa.", false);
             if(imgFiles.length > 5)
