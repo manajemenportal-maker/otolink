@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>OtoLink - Sewa Mobil Mudah & Cepat</title>
     <meta name="theme-color" content="#ee4d2d">
+    <meta name="description" content="OtoLink - layanan sewa mobil untuk pelanggan dan mitra.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./otolink-icon.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -215,7 +216,7 @@
         }
 
         // Global State + Session Login
-        // Tombol pemasangan tampil sebagai fallback; prompt native dipakai bila browser menyediakannya.
+        // Tombol pemasangan tetap terlihat sebagai fallback jika prompt native tidak tersedia.
         let deferredOtoLinkInstallPrompt = null;
         window.installOtoLinkApp = async function(){
             if(deferredOtoLinkInstallPrompt){
@@ -223,8 +224,8 @@
                 const choice=await deferredOtoLinkInstallPrompt.userChoice;
                 deferredOtoLinkInstallPrompt=null;
                 const btn=document.getElementById('installAppButton');
-                if(btn){btn.classList.add('hidden');btn.classList.remove('inline-flex');}
                 if(choice?.outcome==='accepted') window.showToast('OtoLink sedang dipasang.');
+                else if(btn){btn.classList.remove('hidden');btn.classList.add('inline-flex');}
             } else {
                 window.showToast('Buka menu browser lalu pilih “Install app” atau “Tambahkan ke layar utama”.',false);
             }
@@ -239,12 +240,9 @@
             const btn=document.getElementById('installAppButton');
             if(btn){btn.classList.add('hidden');btn.classList.remove('inline-flex');}
         });
-        const otolinkIsInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
-        const otolinkInstallBtn = document.getElementById('installAppButton');
-        if(otolinkIsInstalled() && otolinkInstallBtn) otolinkInstallBtn.classList.add('hidden');
-        if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker belum aktif:',err)));
-        }
+        const otolinkInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+        if(otolinkInstalled()) { const btn=document.getElementById('installAppButton'); if(btn) btn.classList.add('hidden'); }
+        window.addEventListener('load',()=>{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e)); });
         window.currentUser = null;
         try {
             const savedSession = localStorage.getItem('otolinkSession');
@@ -897,6 +895,12 @@
                             <input type="text" id="authEmail" placeholder="Contoh: budi@gmail.com" class="w-full border rounded p-2.5 text-sm focus:border-shopee focus:ring-1 focus:ring-shopee outline-none">
                         </div>
 
+                        <div id="registerPhoneWrap" class="mb-4 hidden">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor HP / WhatsApp Aktif *</label>
+                            <input type="tel" id="regPhone" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" class="w-full border rounded p-2.5 text-sm focus:border-shopee focus:ring-1 focus:ring-shopee outline-none">
+                            <p class="text-[10px] text-gray-500 mt-1">Nomor ini disimpan sebagai nomor verifikasi akun. Nomor tujuan pemulihan tidak dapat diganti dari formulir.</p>
+                        </div>
+
                         <div id="registerRoleWrap" class="mb-4 hidden">
                             <label class="block text-xs font-semibold text-gray-600 mb-1">Daftar Sebagai</label>
                             <select id="regRole" class="w-full border rounded p-2.5 text-sm focus:border-shopee focus:ring-1 focus:ring-shopee outline-none bg-white">
@@ -915,8 +919,8 @@
                             <input type="password" id="regPassConfirm" placeholder="Ulangi password" class="w-full border rounded p-2.5 text-sm focus:border-shopee focus:ring-1 focus:ring-shopee outline-none" onkeyup="if(event.key === 'Enter') submitAuthForm()">
                         </div>
 
+                        <div id="forgotPasswordWrap" class="text-right -mt-2 mb-4"><button type="button" onclick="requestPasswordResetWA()" class="text-xs font-bold text-blue-600 hover:underline">Lupa password? Hubungi Admin via WhatsApp</button></div>
                         <button id="authSubmitBtn" onclick="submitAuthForm()" class="w-full bg-shopee hover:bg-shopeeHover text-white font-bold py-2.5 rounded shadow transition flex justify-center items-center gap-2"></button>
-                        <div id="forgotPasswordWrap" class="text-right mt-3"><button type="button" onclick="requestPasswordRecovery()" class="text-xs font-bold text-shopee hover:underline">Lupa password?</button></div>
                         <p id="authHelperText" class="text-center text-[11px] text-gray-400 mt-4"></p>
                     </div>
                 </div>
@@ -931,9 +935,10 @@
             window.authMode = mode;
             const isLogin = mode === 'login';
             document.getElementById('registerNameWrap').classList.toggle('hidden', isLogin);
+            document.getElementById('registerPhoneWrap').classList.toggle('hidden', isLogin);
+            document.getElementById('forgotPasswordWrap').classList.toggle('hidden', !isLogin);
             document.getElementById('registerRoleWrap').classList.toggle('hidden', isLogin);
             document.getElementById('registerConfirmWrap').classList.toggle('hidden', isLogin);
-            document.getElementById('forgotPasswordWrap')?.classList.toggle('hidden', !isLogin);
 
             document.getElementById('authModalTitle').innerText = isLogin ? 'Masuk ke OtoLink' : 'Buat Akun OtoLink';
             document.getElementById('authSubmitBtn').innerHTML = isLogin
@@ -949,13 +954,18 @@
             document.getElementById('tabRegister').className = `py-2 rounded-md text-sm font-bold transition ${!isLogin ? active : inactive}`;
         };
 
-        window.requestPasswordRecovery = async function(){
+        window.normalizeOtoPhone = function(value) { return String(value||'').replace(/\D/g,'').replace(/^0/,'62'); };
+        window.requestPasswordResetWA = function() {
             const email=(document.getElementById('authEmail')?.value||'').trim().toLowerCase();
-            if(!email || !email.includes('@')) return window.showToast('Masukkan email akun yang terdaftar terlebih dahulu.',false);
-            const account=window.usersData.find(u=>String(u.email||'').toLowerCase()===email && !u.isDeleted && u.accountStatus!=='deleted');
-            if(!account) return window.showToast('Email tidak ditemukan. Periksa kembali atau hubungi Bantuan OtoLink.',false);
-            const msg=`Halo Admin OtoLink, saya ingin meminta bantuan pemulihan akses akun. Email terdaftar: ${email}. Mohon verifikasi identitas saya sebelum proses pemulihan. Terima kasih.`;
+            if(!email || !email.includes('@')) return window.showToast('Masukkan email akun terdaftar terlebih dahulu.',false);
+            const account=(window.usersData||[]).find(u=>String(u.email||'').trim().toLowerCase()===email && !u.isDeleted && u.accountStatus!=='deleted');
+            if(!account) return window.showToast('Email tidak ditemukan. Periksa kembali email pendaftaran.',false);
+            const registeredPhone=window.normalizeOtoPhone(account.phone||account.whatsapp||account.phoneNumber||account.noHp);
+            if(registeredPhone.length<10) return window.showToast('Nomor HP akun lama belum tercatat. Hubungi Bantuan OtoLink untuk verifikasi data.',false);
+            const masked=registeredPhone.slice(0,4)+'******'+registeredPhone.slice(-3);
+            const msg=`Assalamu'alaikum Admin OtoLink, saya meminta bantuan reset password. Email akun: ${email}. Nomor HP terdaftar (tersamarkan): ${masked}. Mohon verifikasi dan hanya kirim password sementara ke nomor HP yang tercatat pada akun ini, bukan nomor lain. Setelah login saya akan segera mengganti password.`;
             window.open('https://wa.me/6287811559627?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+            window.showToast('Permintaan bantuan dibuka. Password sementara hanya boleh diberikan ke nomor HP terdaftar.',true);
         };
 
         window.submitAuthForm = function() {
@@ -990,23 +1000,28 @@
             window.closeAllModals();
             refreshUI();
             window.openUserDashboard();
-            window.showToast("Berhasil Masuk!");
+            if(user.mustChangePassword) window.showToast('Anda masuk dengan password sementara. Segera ganti password di dashboard.',false);
+            else window.showToast("Berhasil Masuk!");
         };
 
         window.registerAccount = async function() {
             const name = document.getElementById('regName').value.trim();
             const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const phoneRaw = document.getElementById('regPhone')?.value.trim() || '';
+            const phone = window.normalizeOtoPhone(phoneRaw);
             const role = document.getElementById('regRole').value;
             const pass = document.getElementById('authPass').value;
             const confirmPass = document.getElementById('regPassConfirm').value;
 
-            if(!name || !email || !pass || !confirmPass) return window.showToast("Lengkapi semua data pendaftaran!", false);
+            if(!name || !email || !phoneRaw || !pass || !confirmPass) return window.showToast("Lengkapi nama, email, nomor HP/WhatsApp, dan password!", false);
+            if(phone.length < 10 || phone.length > 15) return window.showToast("Nomor HP/WhatsApp tidak valid. Gunakan nomor aktif.", false);
+            if(window.usersData.some(u => window.normalizeOtoPhone(u.phone||u.whatsapp||u.phoneNumber||u.noHp)===phone && !u.isDeleted && u.accountStatus!=='deleted')) return window.showToast("Nomor HP/WhatsApp sudah digunakan akun lain.", false);
             if(email === 'admin') return window.showToast("Nama akun ini tidak dapat digunakan.", false);
             if(pass.length < 4) return window.showToast("Password minimal 4 karakter.", false);
             if(pass !== confirmPass) return window.showToast("Ulangi password tidak sama!", false);
             if(window.usersData.some(u => u.email === email && !u.isDeleted && u.accountStatus !== 'deleted')) return window.showToast("Akun sudah terdaftar. Silakan masuk.", false);
 
-            const user = { name, email, password: pass, role, saldo: 0, bankName: '', bankAccount: '', timestamp: Date.now() };
+            const user = { name, email, phone, whatsapp: phone, phoneVerified: false, password: pass, mustChangePassword: false, role, saldo: 0, bankName: '', bankAccount: '', timestamp: Date.now() };
             await window.fsAddDoc('users', user);
 
             // Tunggu snapshot Firestore memberi ID; sementara sesi langsung aktif.
@@ -1569,6 +1584,28 @@
             }
         };
 
+        // ===== GANTI PASSWORD DI DASHBOARD PELANGGAN DAN MITRA =====
+        window.renderOwnPasswordCard = function() {
+            const must=!!window.currentUser?.mustChangePassword;
+            return `<section id="ownPasswordCard" class="bg-white border ${must?'border-red-300':'border-gray-200'} rounded-xl shadow-sm p-4 mb-5">
+              <div class="flex items-center gap-2"><i class="ph-fill ph-lock-key text-xl text-blue-600"></i><div><h3 class="font-black text-gray-800">Ganti Password</h3><p class="text-xs ${must?'text-red-600':'text-gray-500'}">${must?'Password sementara harus segera diganti.':'Ubah password akun Anda untuk menjaga keamanan.'}</p></div></div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-3"><input id="ownCurrentPassword" type="password" autocomplete="current-password" placeholder="Password saat ini" class="border rounded-lg p-2.5 text-sm"><input id="ownNewPassword" type="password" autocomplete="new-password" placeholder="Password baru (min. 8 karakter)" class="border rounded-lg p-2.5 text-sm"><input id="ownConfirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi password baru" class="border rounded-lg p-2.5 text-sm"></div>
+              <button type="button" onclick="changeOwnPassword()" class="mt-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-5 py-2.5 rounded-lg">Simpan Password Baru</button></section>`;
+        };
+        window.changeOwnPassword = async function() {
+            const u=window.currentUser; if(!u?.id) return window.showToast('Sesi akun belum siap. Silakan login ulang.',false);
+            const old=document.getElementById('ownCurrentPassword')?.value||'', next=document.getElementById('ownNewPassword')?.value||'', confirm=document.getElementById('ownConfirmPassword')?.value||'';
+            if(!old||!next||!confirm) return window.showToast('Lengkapi semua kolom password.',false);
+            if(old!==u.password) return window.showToast('Password saat ini tidak sesuai.',false);
+            if(next.length<8) return window.showToast('Password baru minimal 8 karakter.',false);
+            if(next!==confirm) return window.showToast('Konfirmasi password tidak sama.',false);
+            if(next===old) return window.showToast('Password baru harus berbeda dari password lama.',false);
+            try { const updatedAt=Date.now(); await window.fsUpdateDoc('users',u.id,{password:next,mustChangePassword:false,passwordUpdatedAt:updatedAt});
+              window.currentUser={...u,password:next,mustChangePassword:false,passwordUpdatedAt:updatedAt}; window.saveLoginSession(window.currentUser);
+              window.showToast('Password berhasil diperbarui.'); if(u.role==='mitra') window.loadMitraData(); else window.loadUserData();
+            } catch(e) { console.error(e); window.showToast('Gagal menyimpan password. Periksa koneksi dan coba lagi.',false); }
+        };
+
         window.loadUserData = function() {
             const dc = document.getElementById('dashboardContent');
             const myOrders = window.ordersData.filter(o => o.customerEmail === window.currentUser.email).sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
@@ -1650,6 +1687,8 @@
                     <div class="bg-blue-600 text-white rounded-2xl p-5 shadow-sm relative overflow-hidden"><i class="ph-fill ph-headset absolute -right-4 -bottom-4 text-8xl opacity-10"></i><h3 class="font-black relative">Butuh Bantuan?</h3><p class="text-xs text-blue-100 mt-1 mb-4 relative">Chat langsung dengan admin OtoLink untuk pembayaran, pesanan, atau kendala lainnya.</p><button onclick="renderMitraChatRoom()" class="relative bg-white text-blue-700 px-4 py-2 rounded-lg text-sm font-bold w-full">Buka Chat Admin ${hasUnreadAdmin ? '• Pesan Baru' : ''}</button></div>
                 </div>
             </div>`;
+            dc.insertAdjacentHTML('afterbegin', window.renderOwnPasswordCard());
+            if(window.currentUser?.mustChangePassword) setTimeout(()=>document.getElementById('ownPasswordCard')?.scrollIntoView({behavior:'smooth',block:'center'}),100);
         };
 
 
@@ -2282,6 +2321,8 @@
                 </div>
             </div>`;
             dc.innerHTML = html;
+            dc.insertAdjacentHTML('afterbegin', window.renderOwnPasswordCard());
+            if(window.currentUser?.mustChangePassword) setTimeout(()=>document.getElementById('ownPasswordCard')?.scrollIntoView({behavior:'smooth',block:'center'}),100);
             window.renderMitraCars(myCars); window.renderMitraOrders(myOrders, myCustOrders); window.renderMitraLedger();
         };
 
@@ -2353,8 +2394,14 @@
             'Porsche':['Macan','Cayenne','Panamera','Taycan'],
             'Land Rover':['Defender','Discovery','Range Rover Evoque','Range Rover Sport','Range Rover'],
             'Jaguar':['F-Pace','F-Type'],
-            'Toyota':['Alphard','Vellfire','Land Cruiser'],
-            'Hyundai':['Palisade','IONIQ 5 N'],
+            'Toyota':['Fortuner','Fortuner GR Sport','Alphard','Vellfire','Land Cruiser','bZ4X'],
+            'Mitsubishi':['Pajero Sport','Pajero Sport Dakar','Pajero Sport Dakar Ultimate'],
+            'Hyundai':['Palisade','IONIQ 5','IONIQ 5 N','IONIQ 6','Kona Electric'],
+            'Kia':['Carnival','EV6','EV9'],
+            'BYD':['Seal','Sealion 7'],
+            'Tesla':['Model 3','Model Y','Model S','Model X'],
+            'BMW':['Seri 3','Seri 5','Seri 7','X3','X5','X7','i4','iX'],
+            'Lexus':['ES','NX','RX','LS','LM','LX','RZ'],
             'Genesis':['G80','GV70','GV80'],
             'MINI':['Countryman','Clubman','Cooper S']
         };
