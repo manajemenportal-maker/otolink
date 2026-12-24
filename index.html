@@ -978,7 +978,7 @@
             const pass = document.getElementById('authPass').value;
             if(!email || !pass) return window.showToast("Masukkan email/No. HP dan password!", false);
 
-            // Login admin memakai verifikasi hash yang sama dengan akses logo 3x.
+            // Login admin memakai verifikasi hash .
             if(email === 'admin') {
                 const ok = await window.verifyAdminPassword(pass);
                 document.getElementById('authPass').value = '';
