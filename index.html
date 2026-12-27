@@ -146,7 +146,7 @@
                 <div>
                     <h4 class="font-bold text-gray-800 mb-4">Kontak Kami</h4>
                     <ul class="text-sm text-gray-500 space-y-3">
-                        <li class="flex items-center gap-2"><i class="ph-fill ph-envelope-simple text-gray-400 text-lg"></i> <a href="mailto:adminotolink@gmail.com" class="hover:text-shopee hover:underline">adminotolink@gmail.com</a></li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-envelope-simple text-gray-400 text-lg"></i> <a href="mailto:otolinkadm@gmail.com" class="hover:text-shopee hover:underline">adminotolink@gmail.com</a></li>
                         <li class="flex items-center gap-2"><i class="ph-fill ph-globe text-gray-400 text-lg"></i> <a href="https://otolink.id" target="_blank" class="hover:text-shopee hover:underline">www.otolink.id</a></li>
                         <li class="flex items-center gap-2"><i class="ph-fill ph-whatsapp-logo text-green-500 text-lg"></i> <a href="https://wa.me/6287811559627" target="_blank" class="hover:text-green-600 hover:underline">087811559627</a></li>
                     </ul>
@@ -793,8 +793,8 @@
             window.enterAdminDashboard();
         };
 
-        // Shortcut admin: klik logo OtoLink 3x dengan cepat.
-        // Tiga klik hanya membuka permintaan password, tidak langsung masuk.
+        // Shortcut admin: klik logo OtoLink 5x dengan cepat.
+        // Lima klik hanya membuka permintaan password, tidak langsung masuk.
         let logoClickCount = 0;
         let logoClickTimer = null;
         window.handleLogoClick = function(event) {
@@ -2583,7 +2583,7 @@
         };
         window.processWithdraw = async function() {
             const am = parseInt(document.getElementById('wdAmount')?.value || '0');
-            if(!am || am < 50000) return window.showToast("Minimal tarik Rp 50.000", false);
+            if(!am || am < 20000) return window.showToast("Minimal tarik Rp 20.000", false);
             const wdSummary = window.getMitraWithdrawalSummary(window.currentUser.email);
             if(am > wdSummary.available) return window.showToast("Saldo tersedia tidak cukup (termasuk pengajuan yang masih menunggu).", false);
 
