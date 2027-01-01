@@ -1380,11 +1380,12 @@
             const car=window.carsData.find(c=>c.id===window.currentCheckoutCarId) || window.currentCheckoutCar || null;
             if(!box || !car) return;
             if(service!=='lepas_kunci') { box.classList.add('hidden'); box.innerHTML=''; return; }
-            const req=String(car.selfDriveRequirements||'').trim();
-            const names=String(car.selfDriveDocNames||'').split(',').map(x=>x.trim()).filter(Boolean);
+            const reqs=Array.isArray(car.selfDriveConditions)?car.selfDriveConditions:[];
+            const custom=String(car.selfDriveCustom||car.selfDriveRequirements||'').trim();
+            const names=Array.isArray(car.selfDriveDocNames)?car.selfDriveDocNames:String(car.selfDriveDocNames||'').split(',').map(x=>x.trim()).filter(Boolean);
             const required=car.selfDriveDocsRequired===true;
             box.classList.remove('hidden');
-            box.innerHTML=`<h5 class="text-xs font-black text-amber-900 mb-2"><i class="ph-fill ph-clipboard-text mr-1"></i>Persyaratan Lepas Kunci</h5><p class="text-xs text-gray-700 whitespace-pre-line">${req ? req.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : 'Mitra belum menambahkan persyaratan khusus. Tetap siapkan identitas dan SIM yang masih berlaku.'}</p>${required?`<div class="mt-3 border-t border-amber-200 pt-3"><label class="block text-xs font-bold text-amber-900 mb-1">Unggah dokumen wajib *</label><p class="text-[10px] text-gray-600 mb-2">Dokumen: ${(names.length?names:['Dokumen sesuai persyaratan Mitra']).map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(', ')}</p><input id="coSelfDriveDocs" type="file" accept="image/*,.pdf,application/pdf" multiple class="block w-full text-xs bg-white border rounded p-2"><p class="text-[10px] text-gray-500 mt-1">Format gambar atau PDF, maksimal 3 file dengan total ukuran 350 KB.</p></div>`:''}`;
+            box.innerHTML=`<h5 class="text-xs font-black text-amber-900 mb-2"><i class="ph-fill ph-clipboard-text mr-1"></i>Persyaratan Lepas Kunci</h5><p class="text-xs text-gray-700 whitespace-pre-line">${reqs.length?`<ul class=\"list-disc pl-5 space-y-1 mt-1\">${reqs.map(x=>`<li>${String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</li>`).join('')}</ul>`:'Mitra tidak menetapkan checklist khusus.'}${custom?`<p class=\"mt-2 whitespace-pre-line\">${custom.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`:''}</p>${required?`<div class="mt-3 border-t border-amber-200 pt-3"><label class="block text-xs font-bold text-amber-900 mb-1">Unggah dokumen wajib *</label><p class="text-[10px] text-gray-600 mb-2">Dokumen: ${(names.length?names:['Dokumen sesuai persyaratan Mitra']).map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(', ')}</p><input id="coSelfDriveDocs" type="file" accept="image/*,.pdf,application/pdf" multiple class="block w-full text-xs bg-white border rounded p-2"><p class="text-[10px] text-gray-500 mt-1">Format gambar atau PDF, maksimal 3 file dengan total ukuran 350 KB.</p></div>`:''}`;
         };
 
         window.toggleService = function(val) {
@@ -2373,14 +2374,26 @@
                     </div>
                 </div>
                 <div class="mt-4 p-4 rounded-xl border border-amber-200 bg-amber-50">
-                    <h4 class="text-xs font-black text-gray-800 mb-1">Persyaratan Lepas Kunci / Tanpa Sopir</h4>
-                    <p class="text-[10px] text-gray-600 mb-3">Isi persyaratan yang harus dipenuhi pelanggan. Persyaratan ini akan ditampilkan saat pelanggan memilih layanan Lepas Kunci.</p>
-                    <label class="block text-[11px] font-bold mb-1" for="addSelfDriveRequirements">Persyaratan untuk pelanggan</label>
-                    <textarea id="addSelfDriveRequirements" rows="3" maxlength="1800" class="w-full border rounded-lg p-2 text-sm bg-white" placeholder="Contoh: Usia minimal 21 tahun, memiliki SIM A aktif, KTP sesuai identitas, bersedia mengikuti verifikasi dan ketentuan pengembalian kendaraan."></textarea>
-                    <label class="flex items-center gap-2 mt-3 text-xs font-bold"><input id="addSelfDriveDocsRequired" type="checkbox" class="accent-shopee"> Pelanggan wajib mengunggah dokumen sebelum pemesanan</label>
-                    <label class="block text-[11px] font-bold mt-3 mb-1" for="addSelfDriveDocNames">Nama dokumen yang wajib diunggah</label>
-                    <input id="addSelfDriveDocNames" type="text" maxlength="500" class="w-full border rounded-lg p-2 text-sm bg-white" placeholder="Contoh: KTP, SIM A, kartu keluarga">
-                    <p class="text-[10px] text-gray-500 mt-1">Pisahkan beberapa dokumen dengan koma. Jika tidak wajib upload, pelanggan tetap dapat membaca persyaratan tanpa mengunggah file.</p>
+                    <h4 class="text-xs font-black text-gray-800 mb-1">Checklist Persyaratan Lepas Kunci / Tanpa Sopir</h4>
+                    <p class="text-[10px] text-gray-600 mb-3">Mitra cukup mencentang persyaratan yang berlaku. Checklist ini akan ditampilkan kepada pelanggan saat memilih Lepas Kunci.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Minimal sewa 24 jam" checked>Minimal sewa 24 jam</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Jaminan/deposit Rp2.000.000 melalui OtoPay" checked>Jaminan/deposit Rp2.000.000 melalui OtoPay</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Wajib memiliki SIM A yang masih berlaku" checked>Wajib memiliki SIM A aktif</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Wajib menunjukkan KTP asli saat serah terima" checked>Menunjukkan KTP asli saat serah terima</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Dokumen asli wajib ditunjukkan saat serah terima" checked>Dokumen asli ditunjukkan saat serah terima</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Usia penyewa minimal 21 tahun">Usia penyewa minimal 21 tahun</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Penyewa wajib mengikuti verifikasi identitas">Wajib mengikuti verifikasi identitas</label>
+                      <label class="flex items-start gap-2"><input class="mt-0.5 accent-shopee addSelfDriveCondition" type="checkbox" value="Kendaraan hanya boleh digunakan di wilayah yang disepakati">Penggunaan sesuai wilayah yang disepakati</label>
+                    </div>
+                    <label class="block text-[11px] font-bold mt-3 mb-1">Persyaratan tambahan (opsional)</label><textarea id="addSelfDriveCustom" rows="2" maxlength="1000" class="w-full border rounded-lg p-2 text-sm bg-white" placeholder="Tambahkan ketentuan khusus kendaraan Anda"></textarea>
+                    <div class="mt-3 border-t border-amber-200 pt-3"><label class="flex items-center gap-2 text-xs font-bold"><input id="addSelfDriveDocsRequired" type="checkbox" class="accent-shopee"> Wajibkan pelanggan mengunggah dokumen sebelum pemesanan</label>
+                    <p class="text-[10px] text-gray-600 mt-1">Centang dokumen yang ingin diminta. Form unggah hanya muncul di halaman pelanggan, bukan di dashboard Mitra.</p>
+                    <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
+                      <label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="KTP" checked> KTP</label><label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="SIM A" checked> SIM A</label>
+                      <label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="NPWP"> NPWP</label><label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="Kartu Keluarga"> Kartu Keluarga</label>
+                      <label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="BPJS"> BPJS</label><label><input class="accent-shopee addSelfDriveDoc" type="checkbox" value="Dokumen tambahan"> Dokumen tambahan</label>
+                    </div></div>
                 </div>
                 <div class="mt-4 p-4 border-2 border-dashed border-gray-300 rounded bg-gray-50 text-center">
                     <p class="text-xs text-gray-700 font-bold mb-1">Upload Foto Kondisi Riil Unit</p>
@@ -2581,9 +2594,10 @@
                     allow24h, allow12h, allowHourly, allowMonthly, monthlyPrice,
                     allowSelfDrive, allowDriverCity, allowDriverOutside,
                     driverCityPrice, driverOutsidePrice,
-                    selfDriveRequirements: (document.getElementById('addSelfDriveRequirements')?.value || '').trim(),
+                    selfDriveConditions: Array.from(document.querySelectorAll('.addSelfDriveCondition:checked')).map(x=>x.value),
+                    selfDriveCustom: (document.getElementById('addSelfDriveCustom')?.value || '').trim(),
                     selfDriveDocsRequired: !!document.getElementById('addSelfDriveDocsRequired')?.checked,
-                    selfDriveDocNames: (document.getElementById('addSelfDriveDocNames')?.value || '').trim(),
+                    selfDriveDocNames: Array.from(document.querySelectorAll('.addSelfDriveDoc:checked')).map(x=>x.value),
                     ownerPhone:window.currentUser.email,
                     ownerName:window.currentUser.name || '',
                     status:isPaidAd ? 'pending_payment' : 'pending',
@@ -4118,7 +4132,7 @@
                     <p class="text-[9px] text-gray-500 mt-2">24 jam = harga iklan • 12 jam = 60% • per jam = harga 24 jam ÷ 15.</p>
                     <div class="mt-3"><label class="block text-[10px] font-bold text-gray-600 mb-1">Harga Sewa Bulanan (Rp, opsional)</label><input type="number" min="0" id="ecMonthlyPrice" value="${car && car.monthlyPrice ? car.monthlyPrice : ''}" placeholder="Kosong = harga 24 jam × 30 dikurangi 10%" class="w-full border p-2 text-sm rounded"><p class="text-[9px] text-gray-500 mt-1">Jika diisi, harga ini digunakan. Jika kosong, sistem menghitung harga harian × 30 − 10%.</p></div>
                   </div>
-                  <div class="mb-3 p-3 rounded-lg border border-amber-200 bg-amber-50"><h4 class="text-xs font-black mb-2">Persyaratan Lepas Kunci / Tanpa Sopir</h4><label class="block text-[11px] font-bold mb-1">Persyaratan pelanggan</label><textarea id="ecSelfDriveRequirements" rows="3" maxlength="1800" class="w-full border rounded p-2 text-sm" placeholder="Tuliskan syarat lepas kunci">${car ? String(car.selfDriveRequirements||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : ''}</textarea><label class="flex items-center gap-2 mt-2 text-xs font-bold"><input id="ecSelfDriveDocsRequired" type="checkbox" ${car && car.selfDriveDocsRequired===true?'checked':''}> Wajib upload dokumen oleh pelanggan</label><label class="block text-[11px] font-bold mt-2 mb-1">Nama dokumen (pisahkan dengan koma)</label><input id="ecSelfDriveDocNames" value="${car ? String(car.selfDriveDocNames||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') : ''}" maxlength="500" class="w-full border rounded p-2 text-sm" placeholder="KTP, SIM A"></div>
+                  <div class="mb-3 p-3 rounded-lg border border-amber-200 bg-amber-50"><h4 class="text-xs font-black mb-2">Checklist Persyaratan Lepas Kunci / Tanpa Sopir</h4><p class="text-[10px] text-gray-600 mb-2">Centang persyaratan yang berlaku untuk pelanggan.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">${['Minimal sewa 24 jam','Jaminan/deposit Rp2.000.000 melalui OtoPay','Wajib memiliki SIM A yang masih berlaku','Wajib menunjukkan KTP asli saat serah terima','Dokumen asli wajib ditunjukkan saat serah terima','Usia penyewa minimal 21 tahun','Penyewa wajib mengikuti verifikasi identitas','Kendaraan hanya boleh digunakan di wilayah yang disepakati'].map(v=>`<label><input class="accent-shopee ecSelfDriveCondition" type="checkbox" value="${v}" ${(car?.selfDriveConditions||['Minimal sewa 24 jam','Jaminan/deposit Rp2.000.000 melalui OtoPay','Wajib memiliki SIM A yang masih berlaku','Wajib menunjukkan KTP asli saat serah terima','Dokumen asli wajib ditunjukkan saat serah terima']).includes(v)?'checked':''}> ${v}</label>`).join('')}</div><label class="block text-[11px] font-bold mt-3 mb-1">Persyaratan tambahan</label><textarea id="ecSelfDriveCustom" rows="2" maxlength="1000" class="w-full border rounded p-2 text-sm">${car?String(car.selfDriveCustom||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'):''}</textarea><label class="flex items-center gap-2 mt-3 text-xs font-bold"><input id="ecSelfDriveDocsRequired" type="checkbox" ${car&&car.selfDriveDocsRequired===true?'checked':''}> Wajib upload dokumen oleh pelanggan</label><div class="grid grid-cols-2 gap-2 mt-2 text-xs">${['KTP','SIM A','NPWP','Kartu Keluarga','BPJS','Dokumen tambahan'].map(v=>`<label><input class="accent-shopee ecSelfDriveDoc" type="checkbox" value="${v}" ${(car?.selfDriveDocNames||['KTP','SIM A']).includes(v)?'checked':''}> ${v}</label>`).join('')}</div><p class="text-[10px] text-gray-600 mt-2">Form unggah dokumen hanya tersedia bagi pelanggan saat pemesanan.</p></div>
                   ${car ? `<div class="mb-3"><label class="block text-xs font-semibold mb-2">Galeri Saat Ini</label><div class="grid grid-cols-5 gap-2">${window.getCarImages(car).map((u,i)=>`<img src="${u}" class="w-full h-14 object-cover rounded border" title="Foto ${i+1}">`).join('')}</div></div>` : ''}
                   <div class="mb-2 p-3 border-2 border-dashed rounded-lg bg-gray-50">
                     <label class="block text-xs font-bold mb-1">${car ? 'Ganti Galeri Foto (opsional)' : 'Foto Mobil (1–5 foto)'}</label>
@@ -4148,9 +4162,10 @@
                 seat: parseInt(document.getElementById('ecSeat')?.value || '0') || 0,
                 fuelTollIncluded: !!document.getElementById('ecFuelTollIncluded')?.checked,
                 serviceArea: (document.getElementById('ecServiceArea')?.value || '').trim(),
-                selfDriveRequirements: (document.getElementById('ecSelfDriveRequirements')?.value || '').trim(),
+                selfDriveConditions: Array.from(document.querySelectorAll('.ecSelfDriveCondition:checked')).map(x=>x.value),
+                selfDriveCustom: (document.getElementById('ecSelfDriveCustom')?.value || '').trim(),
                 selfDriveDocsRequired: !!document.getElementById('ecSelfDriveDocsRequired')?.checked,
-                selfDriveDocNames: (document.getElementById('ecSelfDriveDocNames')?.value || '').trim(),
+                selfDriveDocNames: Array.from(document.querySelectorAll('.ecSelfDriveDoc:checked')).map(x=>x.value),
                 allow24h: !!document.getElementById('ecAllow24h')?.checked,
                 allow12h: !!document.getElementById('ecAllow12h')?.checked,
                 allowHourly: !!document.getElementById('ecAllowHourly')?.checked,
