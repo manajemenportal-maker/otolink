@@ -1279,6 +1279,8 @@
             if(lockedCar && lockedCar.customerClickLocked === true) { window.showToast('Iklan ini sedang dikunci oleh Admin dan tidak dapat dipesan.', false); return; }
             if(!window.currentUser) { window.showToast("Harap login dulu!", false); return window.openLoginModal(); }
             const car = window.carsData.find(c => c.id === carId); if(!car) return;
+            window.currentCheckoutCarId = car.id;
+            window.currentCheckoutCar = car;
             
             const today = new Date().toISOString().split('T')[0];
             const nextDay = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -1385,7 +1387,7 @@
             const names=Array.isArray(car.selfDriveDocNames)?car.selfDriveDocNames:String(car.selfDriveDocNames||'').split(',').map(x=>x.trim()).filter(Boolean);
             const required=car.selfDriveDocsRequired===true;
             box.classList.remove('hidden');
-            box.innerHTML=`<h5 class="text-xs font-black text-amber-900 mb-2"><i class="ph-fill ph-clipboard-text mr-1"></i>Persyaratan Lepas Kunci</h5><p class="text-xs text-gray-700 whitespace-pre-line">${reqs.length?`<ul class=\"list-disc pl-5 space-y-1 mt-1\">${reqs.map(x=>`<li>${String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</li>`).join('')}</ul>`:'Mitra tidak menetapkan checklist khusus.'}${custom?`<p class=\"mt-2 whitespace-pre-line\">${custom.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`:''}</p>${required?`<div class="mt-3 border-t border-amber-200 pt-3"><label class="block text-xs font-bold text-amber-900 mb-1">Unggah dokumen wajib *</label><p class="text-[10px] text-gray-600 mb-2">Dokumen: ${(names.length?names:['Dokumen sesuai persyaratan Mitra']).map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(', ')}</p><input id="coSelfDriveDocs" type="file" accept="image/*,.pdf,application/pdf" multiple class="block w-full text-xs bg-white border rounded p-2"><p class="text-[10px] text-gray-500 mt-1">Format gambar atau PDF, maksimal 3 file dengan total ukuran 350 KB.</p></div>`:''}`;
+            box.innerHTML=`<h5 class="text-xs font-black text-amber-900 mb-2"><i class="ph-fill ph-clipboard-text mr-1"></i>Persyaratan Lepas Kunci</h5><p class="text-xs text-gray-700 whitespace-pre-line">${reqs.length?`<ul class=\"list-disc pl-5 space-y-1 mt-1\">${reqs.map(x=>`<li>${String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</li>`).join('')}</ul>`:'Mitra tidak menetapkan checklist khusus.'}${custom?`<p class=\"mt-2 whitespace-pre-line\">${custom.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`:''}</p><div class="mt-3 border-t border-amber-200 pt-3"><label class="block text-xs font-bold text-amber-900 mb-1">${required?'Unggah dokumen wajib *':'Unggah dokumen (opsional)'}</label><p class="text-[10px] text-gray-600 mb-2">Dokumen: ${(names.length?names:['Dokumen pendukung jika diperlukan']).map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(', ')}</p><input id="coSelfDriveDocs" type="file" accept="image/*,.pdf,application/pdf" multiple class="block w-full text-xs bg-white border rounded p-2"><p class="text-[10px] text-gray-500 mt-1">Format gambar atau PDF, maksimal 3 file dengan total ukuran 350 KB. ${required?'Dokumen wajib diunggah sebelum pembayaran.':'Pengunggahan tidak wajib karena Mitra tidak mewajibkannya.'}</p></div>`;
         };
 
         window.toggleService = function(val) {
@@ -1505,9 +1507,9 @@
             const car = window.carsData.find(c => c.id === carId);
             if(!car) return window.showToast("Data mobil tidak ditemukan.", false);
             let selfDriveDocuments=[];
-            if(service==='lepas_kunci' && car.selfDriveDocsRequired===true) {
+            if(service==='lepas_kunci') {
                 const files=Array.from(document.getElementById('coSelfDriveDocs')?.files || []);
-                if(!files.length) { btn.innerHTML='Bayar Sekarang'; btn.disabled=false; return window.showToast('Unggah dokumen persyaratan lepas kunci terlebih dahulu.',false); }
+                if(car.selfDriveDocsRequired===true && !files.length) { btn.innerHTML='Bayar Sekarang'; btn.disabled=false; return window.showToast('Unggah dokumen persyaratan lepas kunci terlebih dahulu.',false); }
                 if(files.length>3 || files.some(f=>f.size>350*1024) || files.reduce((n,f)=>n+f.size,0)>350*1024) { btn.innerHTML='Bayar Sekarang'; btn.disabled=false; return window.showToast('Maksimal 3 dokumen dengan total ukuran 350 KB.',false); }
                 try {
                     selfDriveDocuments=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type||'application/octet-stream',size:file.size,dataUrl:String(reader.result)});reader.onerror=()=>reject(new Error('Gagal membaca '+file.name));reader.readAsDataURL(file);} )));
@@ -1547,6 +1549,7 @@
                 platformFeePayer: 'customer', days, hours, rentalMode, service, pickup, dest,
                 pickupDate, pickupTime, endDate, endTime,
                 selfDriveRequirementsSnapshot: service==='lepas_kunci' ? (car.selfDriveRequirements||'') : '',
+                selfDriveConditionsSnapshot: service==='lepas_kunci' ? (Array.isArray(car.selfDriveConditions)?car.selfDriveConditions:[]) : [],
                 selfDriveDocuments,
                 rentalStartAt: pickupDate && pickupTime ? new Date(`${pickupDate}T${pickupTime}`).getTime() : null,
                 rentalEndAt: endDate && endTime ? new Date(`${endDate}T${endTime}`).getTime() : null,
